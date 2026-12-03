@@ -24,7 +24,7 @@ export function Footer() {
             <Award className="h-6 w-6 shrink-0 text-moringa-300" />
             <div className="text-xs">
               <p className="font-semibold text-white">FSSAI Certified</p>
-              <p className="text-moringa-200">Lab tested batches</p>
+              <p className="text-moringa-200">Reg: 22724405000059</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -65,7 +65,15 @@ export function Footer() {
           <p className="mt-3 text-sm leading-relaxed text-moringa-200">
             {settings.tagline}
           </p>
-          <p className="mt-3 text-xs text-moringa-300">{settings.address}</p>
+          <p className="mt-3 text-xs leading-relaxed text-moringa-300">
+            Anuj Organic and Natural Product (ANOP) • Firosapur, Alawalpur, Jakhania, Ghazipur, Uttar Pradesh - 233305
+          </p>
+          <div className="mt-3 rounded-xl border border-white/15 bg-black/20 p-3 text-xs space-y-1 text-moringa-100">
+            <p className="font-semibold text-white">FSSAI License &amp; Registration</p>
+            <p>Registration ID: <span className="font-mono font-bold text-moringa-200">22724405000059</span></p>
+            <p>Authority User ID: <span className="font-mono font-bold text-moringa-200">109407</span></p>
+            <p className="text-[11px] text-moringa-300">Valid Upto: 17-03-2029 • Manufacturing &amp; Retailer</p>
+          </div>
         </div>
 
         <div>
@@ -102,8 +110,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-moringa-800 px-4 py-4 text-center text-xs text-moringa-300">
-        © {new Date().getFullYear()} {settings.siteName}. All rights reserved.
+      <div className="border-t border-white/15 px-4 py-4 text-center text-xs text-moringa-200">
+        © {new Date().getFullYear()} {settings.siteName} — Anuj Organic and Natural Product • FSSAI Reg. No: 22724405000059 • User ID: 109407. All rights reserved.
       </div>
     </footer>
   );

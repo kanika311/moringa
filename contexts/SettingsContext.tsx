@@ -32,7 +32,7 @@ const defaultSettings: PublicSettings = {
   announcementEnabled: true,
   contactEmail: 'support@moringapure.com',
   contactPhone: '+91 98765 43210',
-  address: '14 Green Valley Agro Park, Coimbatore, Tamil Nadu 641001',
+  address: 'Firosapur, Alawalpur, Jakhania, Ghazipur, Uttar Pradesh - 233305',
   currency: 'INR',
   freeShippingThreshold: 999,
   flatShippingFee: 79,

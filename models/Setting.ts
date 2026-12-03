@@ -47,7 +47,7 @@ const SettingSchema = new Schema<ISetting>(
     announcementEnabled: { type: Boolean, default: true },
     contactEmail: { type: String, default: 'support@moringapure.com' },
     contactPhone: { type: String, default: '+91 98765 43210' },
-    address: { type: String, default: '14 Green Valley Agro Park, Coimbatore, Tamil Nadu 641001' },
+    address: { type: String, default: 'Firosapur, Alawalpur, Jakhania, Ghazipur, Uttar Pradesh - 233305' },
     currency: { type: String, default: 'INR' },
     freeShippingThreshold: { type: Number, default: 999 },
     flatShippingFee: { type: Number, default: 79 },
