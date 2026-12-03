@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { HeroSlider, type HeroBannerItem } from '@/components/store/HeroSlider';
 import { FeaturedProductsSlider } from '@/components/store/FeaturedProductsSlider';
+import { ManufacturingShowcase } from '@/components/store/ManufacturingShowcase';
 import {
   InteractiveBenefitsAndCalculator,
   InteractiveFaqAccordion,
@@ -201,6 +202,9 @@ export default async function HomePage() {
             })}
           </div>
         </section>
+
+        {/* Interactive Organic Manufacturing + E-Commerce + MLM Pipeline */}
+        <ManufacturingShowcase />
 
         {/* Featured Products Horizontal Auto-Scroll Slider (only isFeatured products) */}
         <FeaturedProductsSlider products={featuredProducts} />
