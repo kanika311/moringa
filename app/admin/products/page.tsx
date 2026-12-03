@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Copy, Plus, Trash2, Upload } from 'lucide-react';
+import { Copy, Plus, Star, Trash2, Upload } from 'lucide-react';
 import { RichTextEditor } from '@/components/admin/RichTextEditor';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -145,6 +145,20 @@ export default function AdminProductsPage() {
     if (res.ok) {
       toast.success('Product deleted');
       load();
+    }
+  };
+
+  const handleToggleFeatured = async (id: string, currentFeatured: boolean) => {
+    const res = await fetch(`/api/admin/products/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ isFeatured: !currentFeatured }),
+    });
+    if (res.ok) {
+      toast.success(!currentFeatured ? 'Added to Homepage Featured Slider' : 'Removed from Featured');
+      load();
+    } else {
+      toast.error('Could not update featured status');
     }
   };
 
@@ -333,6 +347,7 @@ export default function AdminProductsPage() {
               <th className="px-4 py-3">Variants / Price</th>
               <th className="px-4 py-3">Stock</th>
               <th className="px-4 py-3">MLM BV</th>
+              <th className="px-4 py-3">Featured</th>
               <th className="px-4 py-3">Status</th>
               <th className="px-4 py-3">Actions</th>
             </tr>
@@ -362,6 +377,19 @@ export default function AdminProductsPage() {
                   </td>
                   <td className="px-4 py-3 text-xs">
                     {p.mlmEligible ? `${v?.bv ?? 0} BV` : 'Disabled'}
+                  </td>
+                  <td className="px-4 py-3">
+                    <Button
+                      size="sm"
+                      variant={p.isFeatured ? 'default' : 'outline'}
+                      onClick={() => handleToggleFeatured(p._id, p.isFeatured)}
+                      className="gap-1"
+                    >
+                      <Star
+                        className={`h-3.5 w-3.5 ${p.isFeatured ? 'fill-amber-300 text-amber-300' : ''}`}
+                      />
+                      {p.isFeatured ? 'Featured' : 'Set Featured'}
+                    </Button>
                   </td>
                   <td className="px-4 py-3">
                     <Badge variant={p.status === 'published' ? 'default' : 'secondary'}>

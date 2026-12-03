@@ -12,6 +12,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { HeroSlider, type HeroBannerItem } from '@/components/store/HeroSlider';
+import { FeaturedProductsSlider } from '@/components/store/FeaturedProductsSlider';
 import {
   InteractiveBenefitsAndCalculator,
   InteractiveFaqAccordion,
@@ -32,18 +33,24 @@ export const dynamic = 'force-dynamic';
 async function getHomeData() {
   try {
     await connectDB();
-    const [banners, categories, products, testimonials, blogs, faqs] = await Promise.all([
-      Banner.find({ isActive: true, position: 'hero' }).sort({ order: 1 }).lean(),
-      Category.find({ isActive: true }).sort({ order: 1 }).limit(6).lean(),
-      Product.find({ status: 'published' })
-        .populate('category', 'name slug')
-        .sort({ isFeatured: -1, createdAt: -1 })
-        .limit(16)
-        .lean(),
-      Testimonial.find({ isActive: true }).sort({ order: 1 }).limit(3).lean(),
-      Blog.find({ isPublished: true }).sort({ publishedAt: -1 }).limit(3).lean(),
-      FAQ.find({ isActive: true }).sort({ order: 1 }).limit(5).lean(),
-    ]);
+    const [banners, categories, featuredProducts, products, testimonials, blogs, faqs] =
+      await Promise.all([
+        Banner.find({ isActive: true, position: 'hero' }).sort({ order: 1 }).lean(),
+        Category.find({ isActive: true }).sort({ order: 1 }).limit(6).lean(),
+        Product.find({ status: 'published', isFeatured: true })
+          .populate('category', 'name slug')
+          .sort({ updatedAt: -1 })
+          .limit(12)
+          .lean(),
+        Product.find({ status: 'published' })
+          .populate('category', 'name slug')
+          .sort({ isFeatured: -1, createdAt: -1 })
+          .limit(16)
+          .lean(),
+        Testimonial.find({ isActive: true }).sort({ order: 1 }).limit(3).lean(),
+        Blog.find({ isPublished: true }).sort({ publishedAt: -1 }).limit(3).lean(),
+        FAQ.find({ isActive: true }).sort({ order: 1 }).limit(5).lean(),
+      ]);
 
     return {
       banners: JSON.parse(JSON.stringify(banners)) as HeroBannerItem[],
@@ -53,6 +60,7 @@ async function getHomeData() {
         slug: string;
         description?: string;
       }>,
+      featuredProducts: JSON.parse(JSON.stringify(featuredProducts)) as ProductDTO[],
       products: JSON.parse(JSON.stringify(products)) as ProductDTO[],
       testimonials: JSON.parse(JSON.stringify(testimonials)) as Array<{
         _id: string;
@@ -80,6 +88,7 @@ async function getHomeData() {
     return {
       banners: [],
       categories: [],
+      featuredProducts: [],
       products: [],
       testimonials: [],
       blogs: [],
@@ -97,7 +106,8 @@ function getCategoryIcon(slug: string) {
 }
 
 export default async function HomePage() {
-  const { banners, categories, products, testimonials, blogs, faqs } = await getHomeData();
+  const { banners, categories, featuredProducts, products, testimonials, blogs, faqs } =
+    await getHomeData();
 
   return (
     <div className="bg-gradient-to-b from-royal-50/50 via-cream-50 to-moringa-50/40">
@@ -199,6 +209,9 @@ export default async function HomePage() {
             })}
           </div>
         </section>
+
+        {/* Featured Products Slider (controlled via Admin isFeatured flag) */}
+        <FeaturedProductsSlider products={featuredProducts} />
 
         {/* Interactive Category-Filterable Product Grid */}
         <InteractiveProductShowcase categories={categories} products={products} />
