@@ -18,21 +18,21 @@ export function NewsletterBox() {
   };
 
   return (
-    <section className="rounded-3xl bg-gradient-to-r from-royal-800 via-royal-700 to-moringa-700 px-6 py-12 text-center text-white shadow-lg sm:px-12">
-      <h2 className="text-2xl font-bold sm:text-3xl">
+    <section className="rounded-3xl bg-gradient-to-r from-royal-800 via-royal-700 to-moringa-700 px-6 py-14 text-center text-white shadow-xl sm:px-12">
+      <h2 className="text-3xl font-extrabold sm:text-4xl">
         Join the Blue-Green Wellness Movement
       </h2>
-      <p className="mx-auto mt-2 max-w-xl text-sm text-blue-100">
+      <p className="mx-auto mt-3 max-w-2xl text-base text-blue-100 sm:text-lg">
         Receive organic harvest updates, nutrition guides, exclusive discount coupons, and partner tips.
       </p>
       {submitted ? (
-        <p className="mt-5 text-sm font-semibold text-moringa-200">
+        <p className="mt-6 text-base font-bold text-moringa-200">
           Thank you for subscribing! Check your inbox for your welcome coupon.
         </p>
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="mx-auto mt-6 flex max-w-md flex-col gap-2 sm:flex-row"
+          className="mx-auto mt-7 flex max-w-lg flex-col gap-3 sm:flex-row"
         >
           <Input
             type="email"
@@ -40,9 +40,13 @@ export function NewsletterBox() {
             placeholder="Enter your email address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="bg-white text-foreground"
+            className="h-12 bg-white text-base text-foreground"
           />
-          <Button type="submit" className="bg-moringa-500 text-white hover:bg-moringa-400">
+          <Button
+            type="submit"
+            size="lg"
+            className="h-12 bg-moringa-500 px-7 text-base font-bold text-white hover:bg-moringa-400"
+          >
             Subscribe
           </Button>
         </form>

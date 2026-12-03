@@ -1,28 +1,28 @@
 import React from 'react';
 import Link from 'next/link';
 import {
-  ArrowRight,
-  CheckCircle2,
+  Coffee,
   Droplets,
-  HeartHandshake,
   Leaf,
   Network,
   Pill,
   ShieldCheck,
-  Sparkles,
   Sprout,
   Star,
   Truck,
-  Coffee,
 } from 'lucide-react';
 import { HeroSlider, type HeroBannerItem } from '@/components/store/HeroSlider';
+import {
+  InteractiveBenefitsAndCalculator,
+  InteractiveFaqAccordion,
+  InteractiveProductShowcase,
+} from '@/components/store/HomeInteractiveSections';
 import { NewsletterBox } from '@/components/store/NewsletterBox';
-import { ProductCard } from '@/components/store/ProductCard';
-import { Button } from '@/components/ui/button';
 import { connectDB } from '@/lib/db';
 import { Banner } from '@/models/Banner';
 import { Blog } from '@/models/Blog';
 import { Category } from '@/models/Category';
+import { FAQ } from '@/models/FAQ';
 import { Product } from '@/models/Product';
 import { Testimonial } from '@/models/Testimonial';
 import type { ProductDTO } from '@/types';
@@ -32,15 +32,17 @@ export const dynamic = 'force-dynamic';
 async function getHomeData() {
   try {
     await connectDB();
-    const [banners, categories, featuredProducts, testimonials, blogs] = await Promise.all([
+    const [banners, categories, products, testimonials, blogs, faqs] = await Promise.all([
       Banner.find({ isActive: true, position: 'hero' }).sort({ order: 1 }).lean(),
       Category.find({ isActive: true }).sort({ order: 1 }).limit(6).lean(),
-      Product.find({ status: 'published', isFeatured: true })
+      Product.find({ status: 'published' })
         .populate('category', 'name slug')
-        .limit(8)
+        .sort({ isFeatured: -1, createdAt: -1 })
+        .limit(16)
         .lean(),
       Testimonial.find({ isActive: true }).sort({ order: 1 }).limit(3).lean(),
       Blog.find({ isPublished: true }).sort({ publishedAt: -1 }).limit(3).lean(),
+      FAQ.find({ isActive: true }).sort({ order: 1 }).limit(5).lean(),
     ]);
 
     return {
@@ -51,7 +53,7 @@ async function getHomeData() {
         slug: string;
         description?: string;
       }>,
-      featuredProducts: JSON.parse(JSON.stringify(featuredProducts)) as ProductDTO[],
+      products: JSON.parse(JSON.stringify(products)) as ProductDTO[],
       testimonials: JSON.parse(JSON.stringify(testimonials)) as Array<{
         _id: string;
         name: string;
@@ -67,14 +69,21 @@ async function getHomeData() {
         coverImage: string;
         category: string;
       }>,
+      faqs: JSON.parse(JSON.stringify(faqs)) as Array<{
+        _id: string;
+        question: string;
+        answer: string;
+        category: string;
+      }>,
     };
   } catch {
     return {
       banners: [],
       categories: [],
-      featuredProducts: [],
+      products: [],
       testimonials: [],
       blogs: [],
+      faqs: [],
     };
   }
 }
@@ -88,96 +97,73 @@ function getCategoryIcon(slug: string) {
 }
 
 export default async function HomePage() {
-  const { banners, categories, featuredProducts, testimonials, blogs } = await getHomeData();
-
-  const benefits = [
-    {
-      icon: Leaf,
-      title: '92 Bioavailable Nutrients',
-      desc: 'Shade-dried moringa leaves preserve natural chlorophyll, vitamins A, C, E, and essential amino acids.',
-    },
-    {
-      icon: Sparkles,
-      title: 'Daily Natural Energy',
-      desc: 'Clean, caffeine-free plant iron and antioxidants to fight fatigue and support immunity.',
-    },
-    {
-      icon: ShieldCheck,
-      title: 'Batch Lab Tested',
-      desc: 'Every batch is FSSAI compliant and tested for heavy metals, purity, and zero adulteration.',
-    },
-    {
-      icon: HeartHandshake,
-      title: 'Wellness Partner Income',
-      desc: 'Share pure moringa wellness with your community and earn transparent multi-level commissions.',
-    },
-  ];
+  const { banners, categories, products, testimonials, blogs, faqs } = await getHomeData();
 
   return (
-    <div className="bg-gradient-to-b from-royal-50/40 via-cream-50 to-moringa-50/30">
+    <div className="bg-gradient-to-b from-royal-50/50 via-cream-50 to-moringa-50/40">
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-8 sm:px-6">
         <HeroSlider banners={banners} />
 
-        {/* Blue-Green Trust Bar */}
-        <section className="grid gap-4 rounded-2xl border border-royal-100 bg-white/90 p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex items-center gap-3 rounded-xl bg-royal-50/70 p-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-royal-700 text-white">
-              <Truck className="h-5 w-5" />
+        {/* Crystal-Clear Trust Bar */}
+        <section className="grid gap-4 rounded-3xl border border-royal-100 bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex items-center gap-3.5 rounded-2xl bg-royal-50 p-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-royal-700 text-white">
+              <Truck className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-sm font-bold text-royal-900">Free Delivery ₹999+</p>
-              <p className="text-xs text-muted-foreground">Fast dispatch & COD</p>
+              <p className="text-base font-extrabold text-royal-900">Free Delivery ₹999+</p>
+              <p className="text-sm text-slate-600">Fast dispatch & COD</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 rounded-xl bg-moringa-50 p-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-moringa-700 text-white">
-              <Leaf className="h-5 w-5" />
+          <div className="flex items-center gap-3.5 rounded-2xl bg-moringa-50 p-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-moringa-700 text-white">
+              <Leaf className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-sm font-bold text-moringa-900">100% Organic Farms</p>
-              <p className="text-xs text-muted-foreground">Zero fillers or preservatives</p>
+              <p className="text-base font-extrabold text-moringa-900">100% Organic Farms</p>
+              <p className="text-sm text-slate-600">Zero fillers or additives</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 rounded-xl bg-royal-50/70 p-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-royal-700 text-white">
-              <ShieldCheck className="h-5 w-5" />
+          <div className="flex items-center gap-3.5 rounded-2xl bg-royal-50 p-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-royal-700 text-white">
+              <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-sm font-bold text-royal-900">FSSAI Lab Certified</p>
-              <p className="text-xs text-muted-foreground">Verified batch purity</p>
+              <p className="text-base font-extrabold text-royal-900">FSSAI Lab Certified</p>
+              <p className="text-sm text-slate-600">Verified batch purity</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 rounded-xl bg-moringa-50 p-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-moringa-700 text-white">
-              <Network className="h-5 w-5" />
+          <div className="flex items-center gap-3.5 rounded-2xl bg-moringa-50 p-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-moringa-700 text-white">
+              <Network className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-sm font-bold text-moringa-900">Partner Wallet & BV</p>
-              <p className="text-xs text-muted-foreground">5-level network rewards</p>
+              <p className="text-base font-extrabold text-moringa-900">Partner Wallet & BV</p>
+              <p className="text-sm text-slate-600">5-level network rewards</p>
             </div>
           </div>
         </section>
 
         {/* Categories */}
         <section>
-          <div className="flex flex-wrap items-end justify-between gap-2">
+          <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <span className="inline-block rounded-full bg-royal-100 px-3 py-0.5 text-xs font-semibold text-royal-800">
+              <span className="inline-block rounded-full bg-royal-100 px-4 py-1 text-sm font-bold text-royal-800">
                 Pure Harvest Forms
               </span>
-              <h2 className="mt-2 text-2xl font-extrabold text-royal-900 sm:text-3xl">
+              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-royal-900 sm:text-4xl">
                 Shop by Moringa Category
               </h2>
-              <p className="text-sm text-muted-foreground">
+              <p className="mt-1 text-base text-slate-600">
                 Pure leaves, micro-fine powders, capsules, herbal teas, cold-pressed oils & seeds
               </p>
             </div>
             <Link
               href="/shop"
-              className="text-sm font-semibold text-royal-700 hover:text-moringa-700 hover:underline"
+              className="text-base font-bold text-royal-700 hover:text-moringa-700 hover:underline"
             >
               View All Categories →
             </Link>
@@ -194,17 +180,17 @@ export default async function HomePage() {
                   className="group rounded-2xl border border-royal-100 bg-white p-5 text-center shadow-sm transition hover:-translate-y-1 hover:border-moringa-500 hover:shadow-md"
                 >
                   <div
-                    className={`mx-auto flex h-12 w-12 items-center justify-center rounded-2xl transition-colors ${
+                    className={`mx-auto flex h-14 w-14 items-center justify-center rounded-2xl transition-colors ${
                       isBlue
                         ? 'bg-royal-50 text-royal-700 group-hover:bg-royal-700 group-hover:text-white'
                         : 'bg-moringa-50 text-moringa-700 group-hover:bg-moringa-700 group-hover:text-white'
                     }`}
                   >
-                    <Icon className="h-6 w-6" />
+                    <Icon className="h-7 w-7" />
                   </div>
-                  <h3 className="mt-3 text-sm font-bold text-foreground">{cat.name}</h3>
+                  <h3 className="mt-3.5 text-base font-bold text-foreground">{cat.name}</h3>
                   {cat.description && (
-                    <p className="mt-1 line-clamp-2 text-[11px] text-muted-foreground">
+                    <p className="mt-1 line-clamp-2 text-sm text-slate-600">
                       {cat.description}
                     </p>
                   )}
@@ -214,136 +200,40 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* Featured Products */}
-        <section>
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <span className="inline-block rounded-full bg-moringa-100 px-3 py-0.5 text-xs font-semibold text-moringa-800">
-                Best Sellers & Partner Picks
-              </span>
-              <h2 className="mt-2 text-2xl font-extrabold text-royal-900 sm:text-3xl">
-                Featured Organic Superfoods
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                Every order earns instant Business Volume (BV) & Point Volume (PV)
-              </p>
-            </div>
-            <Link href="/shop">
-              <Button className="gap-1.5 bg-royal-700 hover:bg-royal-800">
-                Browse Full Store <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-          </div>
+        {/* Interactive Category-Filterable Product Grid */}
+        <InteractiveProductShowcase categories={categories} products={products} />
 
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product._id} product={product} />
-            ))}
-          </div>
-        </section>
-
-        {/* Dual Store + MLM Partner Spotlight */}
-        <section className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-3xl bg-gradient-to-br from-royal-800 to-royal-600 p-8 text-white shadow-lg">
-            <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
-              Wellness Partner Network
-            </span>
-            <h2 className="mt-4 text-2xl font-extrabold sm:text-3xl">
-              Share Wellness, Earn 5-Level Rewards
-            </h2>
-            <p className="mt-2 text-sm text-blue-100">
-              Join ANOP Moringa Pure with zero joining fee. Share your referral link or QR code
-              and track downlines, ranks, and wallet payouts in real time.
-            </p>
-            <ul className="mt-5 space-y-2 text-sm text-blue-50">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-moringa-300" />
-                10% Direct L1 + multi-level commissions up to 5 levels
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-moringa-300" />
-                Starter → Silver → Gold → Diamond rank bonuses
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-moringa-300" />
-                Spend wallet at checkout or withdraw via UPI / Bank
-              </li>
-            </ul>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/register">
-                <Button className="bg-moringa-500 text-white hover:bg-moringa-400">
-                  Join Partner Program
-                </Button>
-              </Link>
-              <Link href="/account/mlm">
-                <Button
-                  variant="outline"
-                  className="border-white/40 bg-transparent text-white hover:bg-white/15"
-                >
-                  Partner Dashboard
-                </Button>
-              </Link>
-            </div>
-          </div>
-
-          <div className="rounded-3xl border border-moringa-200 bg-gradient-to-br from-moringa-50 via-white to-royal-50 p-8 shadow-sm">
-            <span className="inline-block rounded-full bg-moringa-100 px-3 py-1 text-xs font-semibold text-moringa-800">
-              Farm-to-Home Purity
-            </span>
-            <h2 className="mt-4 text-2xl font-extrabold text-royal-900 sm:text-3xl">
-              Why Moringa Oleifera is the Miracle Tree
-            </h2>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              {benefits.map((b, i) => (
-                <div
-                  key={b.title}
-                  className="rounded-2xl border border-royal-100/80 bg-white p-4 shadow-sm"
-                >
-                  <div
-                    className={`flex h-9 w-9 items-center justify-center rounded-xl ${
-                      i % 2 === 0
-                        ? 'bg-royal-100 text-royal-700'
-                        : 'bg-moringa-100 text-moringa-700'
-                    }`}
-                  >
-                    <b.icon className="h-4 w-4" />
-                  </div>
-                  <h3 className="mt-2.5 text-sm font-bold text-royal-900">{b.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{b.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* Interactive Benefits Switcher + Partner Earnings Calculator */}
+        <InteractiveBenefitsAndCalculator />
 
         {/* Testimonials */}
         {testimonials.length > 0 && (
           <section>
             <div className="text-center">
-              <span className="inline-block rounded-full bg-royal-100 px-3 py-0.5 text-xs font-semibold text-royal-800">
+              <span className="inline-block rounded-full bg-royal-100 px-4 py-1 text-sm font-bold text-royal-800">
                 Community Reviews
               </span>
-              <h2 className="mt-2 text-2xl font-extrabold text-royal-900 sm:text-3xl">
+              <h2 className="mt-2 text-3xl font-extrabold text-royal-900 sm:text-4xl">
                 Loved by Customers & Partners
               </h2>
             </div>
-            <div className="mt-6 grid gap-6 md:grid-cols-3">
+            <div className="mt-7 grid gap-6 md:grid-cols-3">
               {testimonials.map((t) => (
                 <div
                   key={t._id}
                   className="rounded-2xl border border-royal-100 bg-white p-6 shadow-sm"
                 >
-                  <div className="flex gap-0.5 text-amber-500">
+                  <div className="flex gap-1 text-amber-500">
                     {Array.from({ length: t.rating }).map((_, idx) => (
-                      <Star key={idx} className="h-4 w-4 fill-amber-500" />
+                      <Star key={idx} className="h-5 w-5 fill-amber-500" />
                     ))}
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-foreground/90">
+                  <p className="mt-4 text-base leading-relaxed text-slate-700">
                     &ldquo;{t.quote}&rdquo;
                   </p>
-                  <div className="mt-4 border-t border-royal-50 pt-3">
-                    <p className="text-sm font-bold text-royal-900">{t.name}</p>
-                    <p className="text-xs font-medium text-moringa-700">{t.roleOrCity}</p>
+                  <div className="mt-5 border-t border-royal-50 pt-4">
+                    <p className="text-base font-bold text-royal-900">{t.name}</p>
+                    <p className="text-sm font-semibold text-moringa-700">{t.roleOrCity}</p>
                   </div>
                 </div>
               ))}
@@ -354,20 +244,20 @@ export default async function HomePage() {
         {/* Blog Preview */}
         {blogs.length > 0 && (
           <section>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <span className="inline-block rounded-full bg-moringa-100 px-3 py-0.5 text-xs font-semibold text-moringa-800">
+                <span className="inline-block rounded-full bg-moringa-100 px-4 py-1 text-sm font-bold text-moringa-800">
                   Nutrition & Guides
                 </span>
-                <h2 className="mt-2 text-2xl font-extrabold text-royal-900">
+                <h2 className="mt-2 text-3xl font-extrabold text-royal-900 sm:text-4xl">
                   Moringa Wellness Journal
                 </h2>
               </div>
               <Link
                 href="/blog"
-                className="text-sm font-semibold text-royal-700 hover:underline"
+                className="text-base font-bold text-royal-700 hover:underline"
               >
-                All Articles →
+                Read All Articles →
               </Link>
             </div>
             <div className="mt-6 grid gap-6 md:grid-cols-3">
@@ -381,16 +271,16 @@ export default async function HomePage() {
                   <img
                     src={post.coverImage || '/images/placeholder-product.svg'}
                     alt={post.title}
-                    className="h-44 w-full object-cover transition group-hover:scale-105"
+                    className="h-48 w-full object-cover transition group-hover:scale-105"
                   />
-                  <div className="p-5">
-                    <span className="inline-block rounded-full bg-royal-50 px-2.5 py-0.5 text-[11px] font-semibold uppercase text-royal-700">
+                  <div className="p-6">
+                    <span className="inline-block rounded-full bg-royal-50 px-3 py-1 text-xs font-bold uppercase text-royal-700">
                       {post.category}
                     </span>
-                    <h3 className="mt-2 font-bold text-foreground group-hover:text-royal-700">
+                    <h3 className="mt-3 text-lg font-bold leading-snug text-foreground group-hover:text-royal-700">
                       {post.title}
                     </h3>
-                    <p className="mt-1.5 line-clamp-2 text-xs text-muted-foreground">
+                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
                       {post.excerpt}
                     </p>
                   </div>
@@ -399,6 +289,9 @@ export default async function HomePage() {
             </div>
           </section>
         )}
+
+        {/* Interactive FAQ Accordion */}
+        <InteractiveFaqAccordion faqs={faqs} />
 
         <NewsletterBox />
       </div>
