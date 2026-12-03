@@ -16,7 +16,6 @@ import { FeaturedProductsSlider } from '@/components/store/FeaturedProductsSlide
 import {
   InteractiveBenefitsAndCalculator,
   InteractiveFaqAccordion,
-  InteractiveProductShowcase,
 } from '@/components/store/HomeInteractiveSections';
 import { NewsletterBox } from '@/components/store/NewsletterBox';
 import { connectDB } from '@/lib/db';
@@ -33,19 +32,14 @@ export const dynamic = 'force-dynamic';
 async function getHomeData() {
   try {
     await connectDB();
-    const [banners, categories, featuredProducts, products, testimonials, blogs, faqs] =
+    const [banners, categories, featuredProducts, testimonials, blogs, faqs] =
       await Promise.all([
         Banner.find({ isActive: true, position: 'hero' }).sort({ order: 1 }).lean(),
         Category.find({ isActive: true }).sort({ order: 1 }).limit(6).lean(),
         Product.find({ status: 'published', isFeatured: true })
           .populate('category', 'name slug')
           .sort({ updatedAt: -1 })
-          .limit(12)
-          .lean(),
-        Product.find({ status: 'published' })
-          .populate('category', 'name slug')
-          .sort({ isFeatured: -1, createdAt: -1 })
-          .limit(16)
+          .limit(20)
           .lean(),
         Testimonial.find({ isActive: true }).sort({ order: 1 }).limit(3).lean(),
         Blog.find({ isPublished: true }).sort({ publishedAt: -1 }).limit(3).lean(),
@@ -61,7 +55,6 @@ async function getHomeData() {
         description?: string;
       }>,
       featuredProducts: JSON.parse(JSON.stringify(featuredProducts)) as ProductDTO[],
-      products: JSON.parse(JSON.stringify(products)) as ProductDTO[],
       testimonials: JSON.parse(JSON.stringify(testimonials)) as Array<{
         _id: string;
         name: string;
@@ -89,7 +82,6 @@ async function getHomeData() {
       banners: [],
       categories: [],
       featuredProducts: [],
-      products: [],
       testimonials: [],
       blogs: [],
       faqs: [],
@@ -106,7 +98,7 @@ function getCategoryIcon(slug: string) {
 }
 
 export default async function HomePage() {
-  const { banners, categories, featuredProducts, products, testimonials, blogs, faqs } =
+  const { banners, categories, featuredProducts, testimonials, blogs, faqs } =
     await getHomeData();
 
   return (
@@ -210,11 +202,8 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* Featured Products Slider (controlled via Admin isFeatured flag) */}
+        {/* Featured Products Horizontal Auto-Scroll Slider (only isFeatured products) */}
         <FeaturedProductsSlider products={featuredProducts} />
-
-        {/* Interactive Category-Filterable Product Grid */}
-        <InteractiveProductShowcase categories={categories} products={products} />
 
         {/* Interactive Benefits Switcher + Partner Earnings Calculator */}
         <InteractiveBenefitsAndCalculator />

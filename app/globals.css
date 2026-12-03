@@ -53,3 +53,19 @@
     @apply bg-background text-foreground antialiased;
   }
 }
+
+.moringa-hscroll::-webkit-scrollbar {
+  height: 8px;
+}
+.moringa-hscroll::-webkit-scrollbar-track {
+  background: #e2e8f0;
+  border-radius: 9999px;
+}
+.moringa-hscroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #1557b0, #2e7d32);
+  border-radius: 9999px;
+}
+.moringa-hscroll {
+  scrollbar-width: thin;
+  scrollbar-color: #1557b0 #e2e8f0;
+}
