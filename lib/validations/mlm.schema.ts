@@ -49,9 +49,9 @@ export const kycSubmitSchema = z.object({
   bankAccountNumber: z.string().trim().min(6).max(24),
   ifscCode: z.string().trim().toUpperCase().min(6).max(15),
   accountHolderName: z.string().trim().min(2).max(100),
-  panImageUrl: z.string().url(),
-  aadhaarImageUrl: z.string().url(),
-  bankProofUrl: z.string().url(),
+  panImageUrl: z.string().trim().min(1),
+  aadhaarImageUrl: z.string().trim().min(1),
+  bankProofUrl: z.string().trim().min(1),
 });
 
 export const walletAdjustSchema = z.object({

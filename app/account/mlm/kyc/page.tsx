@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { uploadMediaAsWebP } from '@/lib/image-webp';
 
 interface KycRecord {
   status: 'pending' | 'approved' | 'rejected';
@@ -47,16 +48,12 @@ export default function KycPage() {
   }, []);
 
   const handleUpload = async (field: 'panImageUrl' | 'aadhaarImageUrl' | 'bankProofUrl', file: File) => {
-    const fd = new FormData();
-    fd.append('file', file);
-    fd.append('folder', 'moringa-kyc');
-    const res = await fetch('/api/upload', { method: 'POST', body: fd });
-    const json = await res.json();
-    if (res.ok && json.data?.url) {
-      setForm((prev) => ({ ...prev, [field]: json.data.url }));
-      toast.success('Document uploaded');
-    } else {
-      toast.error(json.message || 'Upload failed');
+    try {
+      const uploaded = await uploadMediaAsWebP(file, 'moringa-kyc');
+      setForm((prev) => ({ ...prev, [field]: uploaded.url }));
+      toast.success('Document uploaded as WebP');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Upload failed');
     }
   };
 
@@ -141,10 +138,10 @@ export default function KycPage() {
 
           <div className="sm:col-span-2 grid gap-3 sm:grid-cols-3 text-xs">
             <div>
-              <label className="font-medium">PAN Proof</label>
+              <label className="font-medium">PAN Proof (Auto WebP)</label>
               <Input
                 type="file"
-                accept="image/*"
+                accept="image/*,.webp"
                 onChange={(e) =>
                   e.target.files?.[0] && handleUpload('panImageUrl', e.target.files[0])
                 }
@@ -152,10 +149,10 @@ export default function KycPage() {
               />
             </div>
             <div>
-              <label className="font-medium">Aadhaar Proof</label>
+              <label className="font-medium">Aadhaar Proof (Auto WebP)</label>
               <Input
                 type="file"
-                accept="image/*"
+                accept="image/*,.webp"
                 onChange={(e) =>
                   e.target.files?.[0] && handleUpload('aadhaarImageUrl', e.target.files[0])
                 }
@@ -163,10 +160,10 @@ export default function KycPage() {
               />
             </div>
             <div>
-              <label className="font-medium">Bank Passbook / Cheque</label>
+              <label className="font-medium">Bank Passbook / Cheque (Auto WebP)</label>
               <Input
                 type="file"
-                accept="image/*"
+                accept="image/*,.webp"
                 onChange={(e) =>
                   e.target.files?.[0] && handleUpload('bankProofUrl', e.target.files[0])
                 }

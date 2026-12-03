@@ -10,5 +10,6 @@ npm-debug.log*
 .DS_Store
 scratch/
 coverage/
+public/uploads/
 *.tsbuildinfo
 next-env.d.ts

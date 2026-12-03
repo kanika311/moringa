@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Trash2 } from 'lucide-react';
+import { SingleImageUpload } from '@/components/admin/ImageUploadField';
 import { RichTextEditor } from '@/components/admin/RichTextEditor';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -44,6 +45,7 @@ export function CmsManager({ initialTab = 'banners' }: { initialTab?: CmsTab }) 
     roleOrCity: 'Verified Customer',
     rating: 5,
     quote: '',
+    avatar: '',
   });
 
   const [sections, setSections] = useState([
@@ -159,7 +161,14 @@ export function CmsManager({ initialTab = 'banners' }: { initialTab?: CmsTab }) 
                 <Input placeholder="Subtitle" value={bannerForm.subtitle} onChange={(e) => setBannerForm({ ...bannerForm, subtitle: e.target.value })} />
                 <Input placeholder="CTA Text" value={bannerForm.ctaText} onChange={(e) => setBannerForm({ ...bannerForm, ctaText: e.target.value })} />
                 <Input placeholder="CTA Link" value={bannerForm.ctaLink} onChange={(e) => setBannerForm({ ...bannerForm, ctaLink: e.target.value })} />
-                <Input required placeholder="Image URL" value={bannerForm.imageUrl} onChange={(e) => setBannerForm({ ...bannerForm, imageUrl: e.target.value })} />
+                <div className="sm:col-span-2">
+                  <SingleImageUpload
+                    label="Banner Image (Auto WebP)"
+                    value={bannerForm.imageUrl}
+                    onChange={(url) => setBannerForm({ ...bannerForm, imageUrl: url })}
+                    folder="moringa-banners"
+                  />
+                </div>
                 <Select value={bannerForm.position} onChange={(e) => setBannerForm({ ...bannerForm, position: e.target.value })}>
                   <option value="hero">Hero Slider</option>
                   <option value="promo">Promo Strip</option>
@@ -236,6 +245,12 @@ export function CmsManager({ initialTab = 'banners' }: { initialTab?: CmsTab }) 
                   <Input placeholder="Category" value={blogForm.category} onChange={(e) => setBlogForm({ ...blogForm, category: e.target.value })} />
                 </div>
                 <Input required placeholder="Short Excerpt" value={blogForm.excerpt} onChange={(e) => setBlogForm({ ...blogForm, excerpt: e.target.value })} />
+                <SingleImageUpload
+                  label="Blog Cover Image (Auto WebP)"
+                  value={blogForm.coverImage}
+                  onChange={(url) => setBlogForm({ ...blogForm, coverImage: url })}
+                  folder="moringa-blog"
+                />
                 <RichTextEditor value={blogForm.content} onChange={(val) => setBlogForm({ ...blogForm, content: val })} />
                 <Button type="submit">Publish Post</Button>
               </form>
@@ -303,6 +318,14 @@ export function CmsManager({ initialTab = 'banners' }: { initialTab?: CmsTab }) 
               >
                 <Input required placeholder="Customer Name" value={testForm.name} onChange={(e) => setTestForm({ ...testForm, name: e.target.value })} />
                 <Input placeholder="City or Partner Rank" value={testForm.roleOrCity} onChange={(e) => setTestForm({ ...testForm, roleOrCity: e.target.value })} />
+                <div className="sm:col-span-2">
+                  <SingleImageUpload
+                    label="Avatar (Auto WebP, optional)"
+                    value={testForm.avatar}
+                    onChange={(url) => setTestForm({ ...testForm, avatar: url })}
+                    folder="moringa-testimonials"
+                  />
+                </div>
                 <Textarea required placeholder="Quote" value={testForm.quote} onChange={(e) => setTestForm({ ...testForm, quote: e.target.value })} className="sm:col-span-2" />
                 <Button type="submit" className="w-fit">Add Testimonial</Button>
               </form>

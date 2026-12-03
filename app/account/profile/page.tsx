@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
+import { SingleImageUpload } from '@/components/admin/ImageUploadField';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,12 +14,14 @@ export default function ProfilePage() {
   const { user, refreshUser } = useAuth();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [avatar, setAvatar] = useState('');
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (user) {
       setName(user.name);
       setPhone(user.phone || '');
+      setAvatar(user.avatar || '');
     }
   }, [user]);
 
@@ -29,7 +32,7 @@ export default function ProfilePage() {
       const res = await fetch('/api/auth/me', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone }),
+        body: JSON.stringify({ name, phone, avatar }),
       });
       const json = await res.json();
       if (res.ok) {
@@ -80,6 +83,12 @@ export default function ProfilePage() {
                 className="mt-1"
               />
             </div>
+            <SingleImageUpload
+              label="Profile Photo (Auto WebP)"
+              value={avatar}
+              onChange={setAvatar}
+              folder="moringa-avatars"
+            />
             <div className="grid grid-cols-2 gap-4 rounded-xl bg-cream-50 p-4 text-sm">
               <div>
                 <p className="text-xs text-muted-foreground">Referral Code</p>

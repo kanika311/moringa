@@ -18,18 +18,18 @@ export async function POST(req: NextRequest) {
     if (!(file instanceof File)) {
       return apiError('No file provided', 400);
     }
-    if (file.size > 5 * 1024 * 1024) {
-      return apiError('File size must be under 5MB', 400);
+    if (file.size > 8 * 1024 * 1024) {
+      return apiError('File size must be under 8MB', 400);
     }
     if (!file.type.startsWith('image/')) {
-      return apiError('Only image uploads are allowed', 400);
+      return apiError('Only image uploads are allowed (WebP, JPG, PNG)', 400);
     }
 
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
-    const result = await uploadImageBuffer(buffer, folder);
+    const result = await uploadImageBuffer(buffer, folder, file.type);
 
-    return apiSuccess(result, 'Image uploaded', 201);
+    return apiSuccess(result, 'WebP image uploaded', 201);
   } catch (error) {
     console.error('[Upload Error]', error);
     return apiError('Image upload failed', 500);

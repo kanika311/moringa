@@ -32,5 +32,5 @@ export const verifyEmailSchema = z.object({
 export const updateProfileSchema = z.object({
   name: z.string().trim().min(2).max(80),
   phone: z.string().trim().min(8).max(15).optional(),
-  avatar: z.string().url().optional().or(z.literal('')),
+  avatar: z.string().trim().optional().or(z.literal('')),
 });

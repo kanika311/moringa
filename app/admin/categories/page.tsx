@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Trash2 } from 'lucide-react';
+import { SingleImageUpload } from '@/components/admin/ImageUploadField';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -19,6 +20,7 @@ export default function AdminCategoriesPage() {
   const [categories, setCategories] = useState<CategoryItem[]>([]);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
+  const [image, setImage] = useState('');
 
   const load = async () => {
     const res = await fetch('/api/admin/categories', { credentials: 'include' });
@@ -37,12 +39,13 @@ export default function AdminCategoriesPage() {
     const res = await fetch('/api/admin/categories', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, description }),
+      body: JSON.stringify({ name, description, image: image || undefined }),
     });
     if (res.ok) {
       toast.success('Category added');
       setName('');
       setDescription('');
+      setImage('');
       load();
     } else {
       const json = await res.json();
@@ -67,19 +70,27 @@ export default function AdminCategoriesPage() {
           <CardTitle>Add Category</CardTitle>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleCreate} className="flex flex-wrap gap-3">
-            <Input
-              required
-              placeholder="Category Name (e.g. Moringa Tea)"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="max-w-xs"
-            />
-            <Input
-              placeholder="Description"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="flex-1 min-w-[200px]"
+          <form onSubmit={handleCreate} className="space-y-3">
+            <div className="flex flex-wrap gap-3">
+              <Input
+                required
+                placeholder="Category Name (e.g. Moringa Tea)"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="max-w-xs"
+              />
+              <Input
+                placeholder="Description"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className="flex-1 min-w-[200px]"
+              />
+            </div>
+            <SingleImageUpload
+              label="Category Image (Auto WebP)"
+              value={image}
+              onChange={setImage}
+              folder="moringa-categories"
             />
             <Button type="submit">Add Category</Button>
           </form>

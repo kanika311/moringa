@@ -3,6 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Copy, Plus, Star, Trash2, Upload } from 'lucide-react';
+import {
+  MultiImageUpload,
+  type UploadedImageItem,
+} from '@/components/admin/ImageUploadField';
 import { RichTextEditor } from '@/components/admin/RichTextEditor';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -37,7 +41,7 @@ export default function AdminProductsPage() {
     ingredients: '100% Organic Moringa Oleifera',
     category: '',
     tags: 'moringa,organic',
-    imageUrl: '/images/placeholder-product.svg',
+    images: [{ url: '/images/placeholder-product.svg', order: 0 }] as UploadedImageItem[],
     variantName: '250g Pack',
     sku: '',
     weightGrams: 250,
@@ -90,7 +94,10 @@ export default function AdminProductsPage() {
       ingredients: form.ingredients,
       category: form.category,
       tags: form.tags.split(',').map((t) => t.trim()).filter(Boolean),
-      images: [{ url: form.imageUrl || '/images/placeholder-product.svg', order: 0 }],
+      images:
+        form.images.length > 0
+          ? form.images
+          : [{ url: '/images/placeholder-product.svg', order: 0 }],
       variants: [
         {
           name: form.variantName,
@@ -293,11 +300,13 @@ export default function AdminProductsPage() {
                 value={form.bv}
                 onChange={(e) => setForm({ ...form, bv: Number(e.target.value) })}
               />
-              <Input
-                placeholder="Image URL"
-                value={form.imageUrl}
-                onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-              />
+              <div className="sm:col-span-2">
+                <MultiImageUpload
+                  images={form.images}
+                  onChange={(imgs) => setForm({ ...form, images: imgs })}
+                  folder="moringa-products"
+                />
+              </div>
               <Select
                 value={form.status}
                 onChange={(e) =>
@@ -409,6 +418,9 @@ export default function AdminProductsPage() {
                           description: p.description,
                           category:
                             typeof p.category === 'object' ? p.category._id : p.category,
+                          images: p.images?.length
+                            ? p.images
+                            : [{ url: '/images/placeholder-product.svg', order: 0 }],
                           variantName: v?.name || '250g Pack',
                           sku: v?.sku || '',
                           price: v?.price ?? 399,

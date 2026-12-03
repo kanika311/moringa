@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
+import { SingleImageUpload } from '@/components/admin/ImageUploadField';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -10,6 +11,8 @@ export default function AdminSettingsPage() {
   const [form, setForm] = useState({
     siteName: 'Moringa Pure',
     tagline: '',
+    logoUrl: '/images/logo.jpg',
+    faviconUrl: '/favicon.ico',
     announcementBar: '',
     announcementEnabled: true,
     contactEmail: 'support@moringapure.com',
@@ -59,6 +62,14 @@ export default function AdminSettingsPage() {
           <div>
             <label className="text-xs font-medium">Tagline</label>
             <Input value={form.tagline} onChange={(e) => setForm({ ...form, tagline: e.target.value })} />
+          </div>
+          <div className="sm:col-span-2">
+            <SingleImageUpload
+              label="Store Logo (Auto WebP)"
+              value={form.logoUrl}
+              onChange={(url) => setForm({ ...form, logoUrl: url })}
+              folder="moringa-brand"
+            />
           </div>
           <div className="sm:col-span-2">
             <label className="text-xs font-medium">Announcement Bar Text</label>
