@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" rx="24" fill="#F1F8E9"/>
+  <circle cx="200" cy="180" r="95" fill="#DCEDC8"/>
+  <path d="M200 105C155 125 135 175 150 225C195 225 245 195 255 145C232 145 214 125 200 105Z" fill="#2E7D32"/>
+  <path d="M150 250C185 215 218 178 250 135" stroke="#F1F8E9" stroke-width="6" stroke-linecap="round"/>
+  <text x="200" y="315" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#1B5E20">100% Organic Moringa</text>
+  <text x="200" y="342" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#558B2F">Lab Tested • Farm Fresh</text>
+</svg>
