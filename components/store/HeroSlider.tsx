@@ -10,7 +10,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Factory,
-  Leaf,
   Network,
   QrCode,
   ShieldCheck,
