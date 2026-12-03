@@ -26,10 +26,11 @@ export const addressSchema = z.object({
 
 export const createOrderSchema = z.object({
   shippingAddress: addressSchema.omit({ label: true, isDefault: true }),
-  paymentMethod: z.enum(['razorpay', 'cod', 'wallet']),
+  paymentMethod: z.enum(['razorpay', 'cod', 'wallet', 'upi_qr']),
   couponCode: z.string().trim().toUpperCase().optional().or(z.literal('')),
   useWallet: z.boolean().default(false),
   walletAmount: z.number().min(0).optional(),
+  upiTransactionRef: z.string().trim().max(100).optional(),
   notes: z.string().max(500).optional(),
 });
 

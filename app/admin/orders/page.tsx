@@ -88,6 +88,11 @@ export default function AdminOrdersPage() {
                   <p className="text-xs text-muted-foreground">
                     {order.shippingAddress.fullName} ({order.shippingAddress.phone}) •{' '}
                     {order.paymentMethod.toUpperCase()} ({order.paymentStatus})
+                    {order.upiTransactionRef && (
+                      <span className="ml-2 font-mono font-semibold text-royal-700">
+                        • UTR: {order.upiTransactionRef}
+                      </span>
+                    )}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">

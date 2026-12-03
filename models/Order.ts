@@ -55,6 +55,7 @@ export interface IOrder extends Document {
   trackingId?: string;
   razorpayOrderId?: string;
   razorpayPaymentId?: string;
+  upiTransactionRef?: string;
   stockDeducted: boolean;
   commissionProcessed: boolean;
   commissionReversed: boolean;
@@ -108,7 +109,7 @@ const OrderSchema = new Schema<IOrder>(
     payableAmount: { type: Number, required: true },
     totalBv: { type: Number, default: 0 },
     totalPv: { type: Number, default: 0 },
-    paymentMethod: { type: String, enum: ['razorpay', 'cod', 'wallet'], required: true },
+    paymentMethod: { type: String, enum: ['razorpay', 'cod', 'wallet', 'upi_qr'], required: true },
     paymentStatus: {
       type: String,
       enum: ['pending', 'paid', 'failed', 'refunded'],
@@ -133,6 +134,7 @@ const OrderSchema = new Schema<IOrder>(
     trackingId: { type: String },
     razorpayOrderId: { type: String, index: true },
     razorpayPaymentId: { type: String },
+    upiTransactionRef: { type: String },
     stockDeducted: { type: Boolean, default: false },
     commissionProcessed: { type: Boolean, default: false },
     commissionReversed: { type: Boolean, default: false },

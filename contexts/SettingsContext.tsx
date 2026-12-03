@@ -16,6 +16,10 @@ export interface PublicSettings {
   flatShippingFee: number;
   codEnabled: boolean;
   razorpayEnabled: boolean;
+  upiQrEnabled: boolean;
+  upiQrUrl: string;
+  upiId: string;
+  upiMerchantName: string;
   socials?: {
     instagram?: string;
     facebook?: string;
@@ -38,6 +42,10 @@ const defaultSettings: PublicSettings = {
   flatShippingFee: 79,
   codEnabled: true,
   razorpayEnabled: true,
+  upiQrEnabled: true,
+  upiQrUrl: '/images/upi-qr.jpg',
+  upiId: 'QR919838590070-0008@unionbankofindia',
+  upiMerchantName: 'ANUJ ORGANIC AND NATURAL PRODUCT',
 };
 
 const SettingsContext = createContext<PublicSettings>(defaultSettings);

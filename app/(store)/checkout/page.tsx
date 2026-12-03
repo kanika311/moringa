@@ -4,9 +4,10 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
-import { CheckCircle2, CreditCard, Truck, Wallet } from 'lucide-react';
+import { CheckCircle2, Copy, CreditCard, QrCode, Truck, Wallet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useSettings } from '@/contexts/SettingsContext';
 import { useAuth } from '@/hooks/useAuth';
 import { useCart } from '@/hooks/useCart';
 import { formatCurrency } from '@/lib/utils';
@@ -33,6 +34,7 @@ declare global {
 
 export default function CheckoutPage() {
   const router = useRouter();
+  const settings = useSettings();
   const { user, loading: authLoading } = useAuth();
   const { summary, refreshCart } = useCart();
 
@@ -47,7 +49,8 @@ export default function CheckoutPage() {
     postalCode: '',
     country: 'India',
   });
-  const [paymentMethod, setPaymentMethod] = useState<'razorpay' | 'cod'>('razorpay');
+  const [paymentMethod, setPaymentMethod] = useState<'upi_qr' | 'razorpay' | 'cod'>('upi_qr');
+  const [upiTransactionRef, setUpiTransactionRef] = useState('');
   const [useWallet, setUseWallet] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -125,10 +128,18 @@ export default function CheckoutPage() {
     setSubmitting(true);
     try {
       const effectiveMethod = finalPayable === 0 ? 'wallet' : paymentMethod;
+      if (effectiveMethod === 'upi_qr' && upiTransactionRef.trim().length < 4) {
+        toast.error('Please scan the QR and enter your UPI Transaction / UTR Reference ID');
+        setSubmitting(false);
+        return;
+      }
+
       const endpoint =
         effectiveMethod === 'razorpay'
           ? '/api/payments/razorpay/create-order'
-          : '/api/payments/cod';
+          : effectiveMethod === 'upi_qr'
+            ? '/api/payments/upi-qr'
+            : '/api/payments/cod';
 
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -138,6 +149,7 @@ export default function CheckoutPage() {
           paymentMethod: effectiveMethod,
           couponCode: summary.couponCode || '',
           useWallet,
+          upiTransactionRef: effectiveMethod === 'upi_qr' ? upiTransactionRef.trim() : undefined,
         }),
       });
       const json = await res.json();
@@ -335,38 +347,139 @@ export default function CheckoutPage() {
             )}
 
             {finalPayable > 0 && (
-              <div className="grid gap-3 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod('razorpay')}
-                  className={`flex items-center gap-3 rounded-xl border p-4 text-left ${
-                    paymentMethod === 'razorpay'
-                      ? 'border-moringa-700 bg-moringa-50'
-                      : 'border-border'
-                  }`}
-                >
-                  <CreditCard className="h-5 w-5 text-moringa-700" />
-                  <div>
-                    <p className="text-sm font-semibold">Razorpay (UPI / Card / NetBanking)</p>
-                    <p className="text-xs text-muted-foreground">Instant confirmation</p>
-                  </div>
-                </button>
+              <div className="space-y-4">
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('upi_qr')}
+                    className={`flex items-center gap-3 rounded-xl border p-4 text-left ${
+                      paymentMethod === 'upi_qr'
+                        ? 'border-royal-700 bg-royal-50/70'
+                        : 'border-border'
+                    }`}
+                  >
+                    <QrCode className="h-5 w-5 text-royal-700 shrink-0" />
+                    <div>
+                      <p className="text-sm font-semibold">UPI QR Scan &amp; Pay</p>
+                      <p className="text-xs text-muted-foreground">Union Bank / BHIM / GPay</p>
+                    </div>
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod('cod')}
-                  className={`flex items-center gap-3 rounded-xl border p-4 text-left ${
-                    paymentMethod === 'cod'
-                      ? 'border-moringa-700 bg-moringa-50'
-                      : 'border-border'
-                  }`}
-                >
-                  <Truck className="h-5 w-5 text-moringa-700" />
-                  <div>
-                    <p className="text-sm font-semibold">Cash on Delivery (COD)</p>
-                    <p className="text-xs text-muted-foreground">Pay when delivered</p>
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('razorpay')}
+                    className={`flex items-center gap-3 rounded-xl border p-4 text-left ${
+                      paymentMethod === 'razorpay'
+                        ? 'border-moringa-700 bg-moringa-50'
+                        : 'border-border'
+                    }`}
+                  >
+                    <CreditCard className="h-5 w-5 text-moringa-700 shrink-0" />
+                    <div>
+                      <p className="text-sm font-semibold">Razorpay Online</p>
+                      <p className="text-xs text-muted-foreground">Cards / NetBanking / UPI</p>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('cod')}
+                    className={`flex items-center gap-3 rounded-xl border p-4 text-left ${
+                      paymentMethod === 'cod'
+                        ? 'border-moringa-700 bg-moringa-50'
+                        : 'border-border'
+                    }`}
+                  >
+                    <Truck className="h-5 w-5 text-moringa-700 shrink-0" />
+                    <div>
+                      <p className="text-sm font-semibold">Cash on Delivery</p>
+                      <p className="text-xs text-muted-foreground">Pay when delivered</p>
+                    </div>
+                  </button>
+                </div>
+
+                {paymentMethod === 'upi_qr' && (
+                  <div className="rounded-2xl border-2 border-royal-200 bg-gradient-to-br from-royal-50/60 to-moringa-50/60 p-5">
+                    <div className="grid gap-6 sm:grid-cols-12 sm:items-center">
+                      <div className="sm:col-span-5 flex flex-col items-center">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={settings.upiQrUrl || '/images/upi-qr.jpg'}
+                          alt="Union Bank UPI QR Code"
+                          className="w-full max-w-[230px] rounded-2xl border-2 border-white shadow-md object-contain bg-white"
+                        />
+                      </div>
+
+                      <div className="sm:col-span-7 space-y-3">
+                        <div>
+                          <span className="inline-block rounded-full bg-royal-700 px-3 py-0.5 text-xs font-bold text-white">
+                            Official Merchant QR
+                          </span>
+                          <h3 className="mt-2 text-lg font-extrabold text-royal-900">
+                            {settings.upiMerchantName || 'ANUJ ORGANIC AND NATURAL PRODUCT'}
+                          </h3>
+                          <p className="text-sm text-slate-600">
+                            Pay exact amount:{' '}
+                            <strong className="text-lg text-moringa-800">
+                              {formatCurrency(finalPayable)}
+                            </strong>
+                          </p>
+                        </div>
+
+                        <div className="rounded-xl border bg-white p-3 space-y-2">
+                          <label className="block text-xs font-semibold text-muted-foreground">
+                            Merchant UPI ID
+                          </label>
+                          <div className="flex items-center gap-2">
+                            <Input
+                              readOnly
+                              value={settings.upiId || 'QR919838590070-0008@unionbankofindia'}
+                              className="font-mono text-xs font-bold"
+                            />
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={() => {
+                                navigator.clipboard.writeText(
+                                  settings.upiId || 'QR919838590070-0008@unionbankofindia'
+                                );
+                                toast.success('UPI ID copied!');
+                              }}
+                              className="gap-1 shrink-0"
+                            >
+                              <Copy className="h-3.5 w-3.5" />
+                              Copy
+                            </Button>
+                          </div>
+                          <a
+                            href={`upi://pay?pa=${encodeURIComponent(
+                              settings.upiId || 'QR919838590070-0008@unionbankofindia'
+                            )}&pn=${encodeURIComponent(
+                              settings.upiMerchantName || 'ANUJ ORGANIC AND NATURAL PRODUCT'
+                            )}&am=${finalPayable.toFixed(2)}&cu=INR`}
+                            className="inline-block text-xs font-bold text-royal-700 hover:underline"
+                          >
+                            Open directly in GPay / PhonePe / Paytm / BHIM →
+                          </a>
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold text-royal-900">
+                            Enter UPI Transaction / UTR Reference No. (after paying) *
+                          </label>
+                          <Input
+                            required={paymentMethod === 'upi_qr'}
+                            placeholder="e.g. 432819054321"
+                            value={upiTransactionRef}
+                            onChange={(e) => setUpiTransactionRef(e.target.value)}
+                            className="mt-1 bg-white"
+                          />
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </button>
+                )}
               </div>
             )}
           </div>
@@ -428,9 +541,11 @@ export default function CheckoutPage() {
               ? 'Processing...'
               : finalPayable === 0
                 ? 'Place Order with Wallet'
-                : paymentMethod === 'razorpay'
-                  ? `Pay ${formatCurrency(finalPayable)}`
-                  : 'Place COD Order'}
+                : paymentMethod === 'upi_qr'
+                  ? `Submit UPI Payment (${formatCurrency(finalPayable)})`
+                  : paymentMethod === 'razorpay'
+                    ? `Pay ${formatCurrency(finalPayable)}`
+                    : 'Place COD Order'}
           </Button>
         </div>
       </form>

@@ -24,6 +24,7 @@ export async function createOrderFromUserCart(params: {
   couponCode?: string;
   useWallet?: boolean;
   walletAmount?: number;
+  upiTransactionRef?: string;
   notes?: string;
 }) {
   const settings = await Setting.findOne({ key: 'global' }).lean();
@@ -88,7 +89,7 @@ export async function createOrderFromUserCart(params: {
     }
 
     const isPaidImmediately = payableAmount === 0;
-    const isCod = effectiveMethod === 'cod';
+    const isCodOrQr = effectiveMethod === 'cod' || effectiveMethod === 'upi_qr';
 
     const [order] = await Order.create(
       [
@@ -125,12 +126,16 @@ export async function createOrderFromUserCart(params: {
           paymentMethod: effectiveMethod,
           paymentStatus: isPaidImmediately ? 'paid' : 'pending',
           orderStatus: isPaidImmediately ? 'confirmed' : 'placed',
+          upiTransactionRef:
+            effectiveMethod === 'upi_qr' ? params.upiTransactionRef : undefined,
           statusHistory: [
             {
               status: isPaidImmediately ? 'confirmed' : 'placed',
               note: isPaidImmediately
                 ? 'Order paid in full via wallet'
-                : `Order placed via ${effectiveMethod.toUpperCase()}`,
+                : effectiveMethod === 'upi_qr'
+                  ? `UPI QR payment submitted (Ref: ${params.upiTransactionRef || 'Pending'})`
+                  : `Order placed via ${effectiveMethod.toUpperCase()}`,
               changedAt: new Date(),
               changedBy: 'customer',
             },
@@ -141,7 +146,7 @@ export async function createOrderFromUserCart(params: {
       { session }
     );
 
-    if (isPaidImmediately || isCod) {
+    if (isPaidImmediately || isCodOrQr) {
       await deductStockForOrder(order, session);
       order.stockDeducted = true;
       await order.save({ session });
@@ -160,6 +165,8 @@ export async function createOrderFromUserCart(params: {
             orderId: order._id,
             userId: user._id,
             provider: effectiveMethod,
+            providerPaymentId:
+              effectiveMethod === 'upi_qr' ? params.upiTransactionRef : undefined,
             amount: payableAmount > 0 ? payableAmount : walletUsed,
             currency: 'INR',
             status: isPaidImmediately ? 'captured' : 'created',
@@ -179,8 +186,11 @@ export async function createOrderFromUserCart(params: {
       await createNotification({
         recipientType: 'admin',
         type: 'order',
-        title: 'New Order Received',
-        message: `Order #${order.orderNumber} (₹${order.totalAmount.toFixed(2)}) via ${effectiveMethod.toUpperCase()}.`,
+        title: effectiveMethod === 'upi_qr' ? 'New UPI QR Order' : 'New Order Received',
+        message:
+          effectiveMethod === 'upi_qr'
+            ? `Order #${order.orderNumber} (₹${order.totalAmount.toFixed(2)}) via UPI QR. UTR: ${params.upiTransactionRef || 'N/A'}.`
+            : `Order #${order.orderNumber} (₹${order.totalAmount.toFixed(2)}) via ${effectiveMethod.toUpperCase()}.`,
         link: `/admin/orders`,
       });
 
@@ -374,21 +384,33 @@ export async function updateOrderStatusByAdmin(params: {
       changedBy: params.admin.email,
     });
 
-    // Mark COD as paid on delivery
-    if (params.newStatus === 'delivered' && order.paymentMethod === 'cod') {
+    // Mark COD as paid on delivery, or UPI QR as paid when confirmed/delivered by admin
+    if (
+      (params.newStatus === 'delivered' && order.paymentMethod === 'cod') ||
+      (['confirmed', 'packed', 'shipped', 'delivered'].includes(params.newStatus) &&
+        order.paymentMethod === 'upi_qr' &&
+        order.paymentStatus === 'pending')
+    ) {
       order.paymentStatus = 'paid';
       await Payment.updateOne(
         { orderId: order._id },
-        { $set: { status: 'captured' } },
+        { $set: { status: 'captured', signatureVerified: true } },
         { session }
       );
     }
 
     await order.save({ session });
 
-    // Trigger MLM commission on delivery if plan is configured for delivery, or for COD on delivery
-    if (params.newStatus === 'delivered' && order.paymentStatus === 'paid') {
-      await processOrderCommissions(order._id.toString(), session);
+    // Trigger MLM commission on delivery, or when UPI QR payment is confirmed
+    if (
+      order.paymentStatus === 'paid' &&
+      (params.newStatus === 'delivered' ||
+        (order.paymentMethod === 'upi_qr' && params.newStatus === 'confirmed'))
+    ) {
+      const plan = await MlmPlan.findOne({ isActive: true }).session(session ?? null).lean();
+      if (params.newStatus === 'delivered' || !plan || plan.triggerOn === 'payment') {
+        await processOrderCommissions(order._id.toString(), session);
+      }
     }
 
     // Handle cancellation or return: restore stock, reverse commissions, refund wallet/Razorpay

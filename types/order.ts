@@ -7,7 +7,7 @@ export type OrderStatus =
   | 'cancelled'
   | 'returned';
 
-export type PaymentMethod = 'razorpay' | 'cod' | 'wallet';
+export type PaymentMethod = 'razorpay' | 'cod' | 'wallet' | 'upi_qr';
 export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded';
 
 export interface OrderItemDTO {
@@ -59,6 +59,7 @@ export interface OrderDTO {
   orderStatus: OrderStatus;
   trackingId?: string;
   courierName?: string;
+  upiTransactionRef?: string;
   commissionProcessed: boolean;
   createdAt: string;
 }

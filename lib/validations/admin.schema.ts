@@ -30,6 +30,10 @@ export const siteSettingsSchema = z.object({
   defaultGstRate: z.number().min(0).max(28).default(5),
   codEnabled: z.boolean().default(true),
   razorpayEnabled: z.boolean().default(true),
+  upiQrEnabled: z.boolean().default(true),
+  upiQrUrl: z.string().optional(),
+  upiId: z.string().optional(),
+  upiMerchantName: z.string().optional(),
   socials: z
     .object({
       instagram: z.string().optional(),

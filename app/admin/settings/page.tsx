@@ -24,6 +24,10 @@ export default function AdminSettingsPage() {
     defaultGstRate: 5,
     codEnabled: true,
     razorpayEnabled: true,
+    upiQrEnabled: true,
+    upiQrUrl: '/images/upi-qr.jpg',
+    upiId: 'QR919838590070-0008@unionbankofindia',
+    upiMerchantName: 'ANUJ ORGANIC AND NATURAL PRODUCT',
   });
 
   useEffect(() => {
@@ -70,6 +74,22 @@ export default function AdminSettingsPage() {
               onChange={(url) => setForm({ ...form, logoUrl: url })}
               folder="moringa-brand"
             />
+          </div>
+          <div className="sm:col-span-2">
+            <SingleImageUpload
+              label="Payment UPI QR Image (Auto WebP)"
+              value={form.upiQrUrl}
+              onChange={(url) => setForm({ ...form, upiQrUrl: url })}
+              folder="moringa-brand"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-medium">Merchant UPI ID</label>
+            <Input value={form.upiId} onChange={(e) => setForm({ ...form, upiId: e.target.value })} />
+          </div>
+          <div>
+            <label className="text-xs font-medium">UPI Merchant Name</label>
+            <Input value={form.upiMerchantName} onChange={(e) => setForm({ ...form, upiMerchantName: e.target.value })} />
           </div>
           <div className="sm:col-span-2">
             <label className="text-xs font-medium">Announcement Bar Text</label>

@@ -24,6 +24,10 @@ export interface ISetting extends Document {
   defaultGstRate: number;
   codEnabled: boolean;
   razorpayEnabled: boolean;
+  upiQrEnabled: boolean;
+  upiQrUrl?: string;
+  upiId?: string;
+  upiMerchantName?: string;
   socials?: {
     instagram?: string;
     facebook?: string;
@@ -54,6 +58,10 @@ const SettingSchema = new Schema<ISetting>(
     defaultGstRate: { type: Number, default: 5 },
     codEnabled: { type: Boolean, default: true },
     razorpayEnabled: { type: Boolean, default: true },
+    upiQrEnabled: { type: Boolean, default: true },
+    upiQrUrl: { type: String, default: '/images/upi-qr.jpg' },
+    upiId: { type: String, default: 'QR919838590070-0008@unionbankofindia' },
+    upiMerchantName: { type: String, default: 'ANUJ ORGANIC AND NATURAL PRODUCT' },
     socials: {
       instagram: String,
       facebook: String,
