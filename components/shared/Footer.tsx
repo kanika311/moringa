@@ -66,7 +66,7 @@ export function Footer() {
             {settings.tagline}
           </p>
           <p className="mt-3 text-xs leading-relaxed text-[#8DBF5A]">
-            Anuj Organic and Natural Product (ANOP) • Firosapur, Alawalpur, Jakhania, Ghazipur, Uttar Pradesh - 233305
+            Marketed By: ANUJ ORGANIC AND NATURAL PRODUCT, Firoshapur, Ghazipur - 233305, Uttar Pradesh, India
           </p>
           <div className="mt-3 rounded-xl border border-[#8DBF5A]/30 bg-[#2F5D3A]/40 p-3 text-xs space-y-1 text-[#FBF7EC]">
             <p className="font-semibold text-white">FSSAI License &amp; Registration</p>
@@ -102,7 +102,7 @@ export function Footer() {
           <h4 className="font-semibold text-white">Customer Care</h4>
           <ul className="mt-3 space-y-2 text-sm text-moringa-200">
             <li>Email: {settings.contactEmail}</li>
-            <li>Phone: {settings.contactPhone}</li>
+            <li>Customer Care: <a href="tel:9919340053" className="font-semibold text-white hover:underline">9919340053</a></li>
             <li><Link href="/track-order" className="hover:text-white">Track Your Order</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact Support</Link></li>
             <li><Link href="/admin/login" className="text-moringa-400 hover:text-white">Admin Portal</Link></li>
@@ -110,8 +110,13 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/15 px-4 py-4 text-center text-xs text-moringa-200">
-        © {new Date().getFullYear()} {settings.siteName} — Anuj Organic and Natural Product • FSSAI Reg. No: 22724405000059 • User ID: 109407. All rights reserved.
+      <div className="border-t border-white/15 px-4 py-4 text-center text-xs text-[#DDE8D0]">
+        <p className="font-medium text-[#FBF7EC]">
+          Customer Care: 9919340053 | Marketed By: ANUJ ORGANIC AND NATURAL PRODUCT, Firoshapur, Ghazipur - 233305, Uttar Pradesh, India
+        </p>
+        <p className="mt-1 text-[11px] text-[#8DBF5A]">
+          © {new Date().getFullYear()} {settings.siteName} • FSSAI Reg. No: 22724405000059 • User ID: 109407. All rights reserved.
+        </p>
       </div>
     </footer>
   );
