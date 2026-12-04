@@ -44,11 +44,11 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
     <div className="flex min-h-screen flex-col bg-cream-50">
       <Navbar />
       <CartDrawer />
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 lg:flex-row">
-        <aside className="w-full shrink-0 lg:w-64">
-          <div className="rounded-2xl border bg-card p-4 shadow-sm space-y-5">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 lg:flex-row lg:items-start">
+        <aside className="w-full shrink-0 lg:sticky lg:top-28 lg:w-64 lg:self-start">
+          <div className="space-y-5 rounded-2xl border border-[#BFDBFE]/80 bg-white p-4 shadow-sm lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
             <div>
-              <p className="px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="px-2 text-xs font-bold uppercase tracking-wider text-[#083A87]">
                 Customer Account
               </p>
               <nav className="mt-2 space-y-1">
@@ -58,8 +58,8 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
                     href={item.href}
                     className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition ${
                       pathname === item.href
-                        ? 'bg-moringa-700 text-white'
-                        : 'text-foreground/80 hover:bg-moringa-50'
+                        ? 'bg-[#0057D9] text-white shadow-sm'
+                        : 'text-[#0F172A]/80 hover:bg-[#EFF6FF] hover:text-[#0057D9]'
                     }`}
                   >
                     <item.icon className="h-4 w-4" />
@@ -69,8 +69,8 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
               </nav>
             </div>
 
-            <div className="border-t pt-4">
-              <p className="px-2 text-xs font-semibold uppercase tracking-wider text-moringa-700">
+            <div className="border-t border-[#DBEAFE] pt-4">
+              <p className="px-2 text-xs font-bold uppercase tracking-wider text-[#2F5D3A]">
                 Partner MLM Hub
               </p>
               <nav className="mt-2 space-y-1">
@@ -80,8 +80,8 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
                     href={item.href}
                     className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition ${
                       pathname === item.href
-                        ? 'bg-moringa-700 text-white'
-                        : 'text-foreground/80 hover:bg-moringa-50'
+                        ? 'bg-[#2F5D3A] text-white shadow-sm'
+                        : 'text-[#0F172A]/80 hover:bg-[#F1F8E9] hover:text-[#2F5D3A]'
                     }`}
                   >
                     <item.icon className="h-4 w-4" />
