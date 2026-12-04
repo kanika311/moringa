@@ -66,10 +66,10 @@ function ProductSensoryIllustration({ item }: { item: HeroProductConfig }) {
         animate={{ scale: 1, opacity: 1, rotate: 0 }}
         exit={{ scale: 0.9, opacity: 0 }}
         transition={{ type: 'spring', stiffness: 180, damping: 18 }}
-        className="relative z-10 flex h-64 w-64 flex-col items-center justify-center rounded-full border-4 border-[#FBF7EC] bg-white/90 p-5 shadow-2xl sm:h-72 sm:w-72"
+        className="relative z-10 flex h-72 w-60 flex-col items-center justify-center rounded-3xl border-4 border-[#FBF7EC] bg-white p-2.5 shadow-2xl sm:h-80 sm:w-64"
       >
         {item.key === 'powder' && (
-          <div className="relative flex flex-col items-center">
+          <div className="relative flex h-full w-full flex-col items-center justify-center">
             {/* Floating fine powder particles */}
             {[...Array(5)].map((_, idx) => (
               <motion.span
@@ -80,51 +80,51 @@ function ProductSensoryIllustration({ item }: { item: HeroProductConfig }) {
                   duration: 2.6 + idx * 0.4,
                   delay: idx * 0.25,
                 }}
-                className="absolute h-2 w-2 rounded-full bg-[#8DBF5A]"
+                className="absolute z-10 h-2 w-2 rounded-full bg-[#8DBF5A]"
                 style={{
                   top: `${10 + idx * 8}%`,
-                  left: `${idx % 2 === 0 ? -16 + idx * 14 : 65 - idx * 8}%`,
+                  left: `${idx % 2 === 0 ? -6 + idx * 10 : 85 - idx * 8}%`,
                 }}
               />
             ))}
             <Image
               src={item.image}
               alt={item.title}
-              width={180}
-              height={180}
+              width={240}
+              height={300}
               priority
               unoptimized={item.image.endsWith('.svg')}
-              className="h-44 w-44 rounded-full object-contain"
+              className="h-full w-full rounded-2xl object-contain"
             />
           </div>
         )}
 
         {item.key === 'capsules' && (
-          <div className="relative flex flex-col items-center">
+          <div className="relative flex h-full w-full flex-col items-center justify-center">
             <motion.div
               animate={{ y: [-4, 4, -4] }}
               transition={{ repeat: Infinity, duration: 3.2, ease: 'easeInOut' }}
-              className="absolute -right-4 -top-2 h-8 w-4 rotate-45 rounded-full border-2 border-[#2F5D3A] bg-gradient-to-b from-[#8DBF5A] to-[#2F5D3A]"
+              className="absolute -right-4 -top-2 z-10 h-8 w-4 rotate-45 rounded-full border-2 border-[#2F5D3A] bg-gradient-to-b from-[#8DBF5A] to-[#2F5D3A]"
             />
             <motion.div
               animate={{ y: [4, -4, 4] }}
               transition={{ repeat: Infinity, duration: 3.6, ease: 'easeInOut' }}
-              className="absolute -left-4 bottom-2 h-7 w-3.5 -rotate-12 rounded-full border-2 border-[#2F5D3A] bg-gradient-to-b from-[#DDE8D0] to-[#8DBF5A]"
+              className="absolute -left-4 bottom-2 z-10 h-7 w-3.5 -rotate-12 rounded-full border-2 border-[#2F5D3A] bg-gradient-to-b from-[#DDE8D0] to-[#8DBF5A]"
             />
             <Image
               src={item.image}
               alt={item.title}
-              width={180}
-              height={180}
+              width={240}
+              height={300}
               priority
               unoptimized={item.image.endsWith('.svg')}
-              className="h-44 w-44 rounded-full object-contain"
+              className="h-full w-full rounded-2xl object-contain"
             />
           </div>
         )}
 
         {item.key === 'tea' && (
-          <div className="relative flex flex-col items-center">
+          <div className="relative flex h-full w-full flex-col items-center justify-center">
             {/* Animated tea steam wisps */}
             {[0, 1, 2].map((w) => (
               <motion.span
@@ -135,43 +135,43 @@ function ProductSensoryIllustration({ item }: { item: HeroProductConfig }) {
                   duration: 2.4,
                   delay: w * 0.6,
                 }}
-                className="absolute -top-3 h-6 w-2 rounded-full bg-[#8DBF5A]/45 blur-[1px]"
+                className="absolute -top-3 z-10 h-6 w-2 rounded-full bg-[#8DBF5A]/45 blur-[1px]"
                 style={{ left: `${42 + w * 10}%` }}
               />
             ))}
             <Image
               src={item.image}
               alt={item.title}
-              width={180}
-              height={180}
+              width={240}
+              height={300}
               priority
               unoptimized={item.image.endsWith('.svg')}
-              className="h-44 w-44 rounded-full object-contain"
+              className="h-full w-full rounded-2xl object-contain"
             />
           </div>
         )}
 
         {item.key === 'oil' && (
-          <div className="relative flex flex-col items-center">
+          <div className="relative flex h-full w-full flex-col items-center justify-center">
             {/* Animated golden oil droplets */}
             <motion.span
               animate={{ y: [0, 14, 0], scale: [1, 1.15, 1] }}
               transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }}
-              className="absolute -top-2 right-4 h-5 w-4 rounded-b-full rounded-tl-full bg-amber-400/80 shadow"
+              className="absolute -top-2 right-2 z-10 h-5 w-4 rounded-b-full rounded-tl-full bg-amber-400/80 shadow"
             />
             <motion.span
               animate={{ scale: [1, 1.08, 1] }}
               transition={{ repeat: Infinity, duration: 3.8, ease: 'easeInOut' }}
-              className="absolute -bottom-1 left-4 h-7 w-7 rounded-full bg-[#A7B85A]/45 blur-[2px]"
+              className="absolute -bottom-1 left-2 z-10 h-7 w-7 rounded-full bg-[#A7B85A]/45 blur-[2px]"
             />
             <Image
               src={item.image}
               alt={item.title}
-              width={180}
-              height={180}
+              width={240}
+              height={300}
               priority
               unoptimized={item.image.endsWith('.svg')}
-              className="h-44 w-44 rounded-full object-contain"
+              className="h-full w-full rounded-2xl object-contain"
             />
           </div>
         )}

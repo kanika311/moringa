@@ -101,6 +101,63 @@ async function seed() {
   // 4. 16 Moringa Products
   const productSeeds = [
     {
+      name: 'ANOP Kalmegh Powder (Andrographis Paniculata)',
+      slug: 'anop-kalmegh-powder-100g',
+      category: 'moringa-powder',
+      shortDescription: '100% pure Kalmegh leaf powder traditionally used for daily wellness & immunity.',
+      skuBase: 'BW-KAL-000101',
+      price: 89,
+      mrp: 100,
+      bv: 60,
+      pv: 6,
+      weightGrams: 100,
+      imageUrl: '/images/products/kalmegh-powder.jpg',
+      isFeatured: true,
+    },
+    {
+      name: 'ANOP Dried Lemon Grass Leaves (100g)',
+      slug: 'anop-dried-lemon-grass-leaves-100g',
+      category: 'moringa-leaves',
+      shortDescription: '100% pure dried Cymbopogon Citratus leaves for aromatic herbal teas & infusions.',
+      skuBase: 'BW-LEM-000101',
+      price: 135,
+      mrp: 150,
+      bv: 90,
+      pv: 9,
+      weightGrams: 100,
+      imageUrl: '/images/products/lemon-grass-leaves.jpg',
+      isFeatured: true,
+    },
+    {
+      name: 'ANOP Pure Amla Juice (1 Litre)',
+      slug: 'anop-pure-amla-juice-1l',
+      category: 'moringa-oil',
+      shortDescription: 'Traditional pure Indian gooseberry juice rich in natural Vitamin C & daily wellness.',
+      skuBase: 'BW-AML-000101',
+      price: 269,
+      mrp: 299,
+      bv: 160,
+      pv: 16,
+      weightGrams: 1000,
+      imageUrl: '/images/products/amla-juice.jpg',
+      isFeatured: true,
+    },
+    {
+      name: 'ANOP Moriviva Pure Moringa Powder (1 Kg)',
+      slug: 'anop-moriviva-moringa-powder-1kg',
+      category: 'moringa-powder',
+      shortDescription: 'Ayurveda Aahara pure Moringa superfood herb pack from Anuj Organic & Natural Product.',
+      skuBase: 'BW-MOR-000101',
+      price: 1499,
+      mrp: 2000,
+      bv: 900,
+      pv: 90,
+      weightGrams: 1000,
+      imageUrl: '/images/products/moriviva-moringa-powder.jpg',
+      isFeatured: true,
+      isBestSeller: true,
+    },
+    {
       name: 'Organic Shade-Dried Moringa Leaf Powder',
       slug: 'organic-shade-dried-moringa-leaf-powder',
       category: 'moringa-powder',
@@ -111,6 +168,7 @@ async function seed() {
       bv: 200,
       pv: 20,
       weightGrams: 250,
+      imageUrl: '/images/products/moriviva-moringa-powder.jpg',
       isFeatured: true,
       isBestSeller: true,
     },
@@ -325,7 +383,21 @@ async function seed() {
           ingredients: '100% Certified Organic Moringa Oleifera',
           category: categoryId,
           tags: ['moringa', 'organic', p.category.replace('moringa-', '')],
-          images: [{ url: '/images/placeholder-product.svg', alt: p.name, order: 0 }],
+          images: [
+            {
+              url:
+                ('imageUrl' in p && p.imageUrl) ||
+                (p.category === 'moringa-powder'
+                  ? '/images/products/moriviva-moringa-powder.jpg'
+                  : p.category === 'moringa-leaves' || p.category === 'moringa-tea'
+                    ? '/images/products/lemon-grass-leaves.jpg'
+                    : p.category === 'moringa-capsules'
+                      ? '/images/products/amla-juice.jpg'
+                      : '/images/products/kalmegh-powder.jpg'),
+              alt: p.name,
+              order: 0,
+            },
+          ],
           variants: [
             {
               name: `${p.weightGrams}g Standard`,
