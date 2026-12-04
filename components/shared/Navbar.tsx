@@ -53,15 +53,15 @@ export function Navbar() {
   const headerClasses = isHome
     ? `fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-[#DDE8D0] bg-[#FBF7EC]/95 backdrop-blur-md shadow-sm'
+          ? 'border-b border-[#BFDBFE] bg-white/95 backdrop-blur-md shadow-sm'
           : 'border-b border-transparent bg-transparent'
       }`
-    : 'sticky top-0 z-40 border-b border-[#DDE8D0] bg-[#FBF7EC]/95 backdrop-blur-md';
+    : 'sticky top-0 z-40 border-b border-[#BFDBFE] bg-white/95 backdrop-blur-md';
 
   return (
     <header className={headerClasses}>
       {settings.announcementEnabled && settings.announcementBar && (!isHome || scrolled) && (
-        <div className="bg-[#2F5D3A] px-4 py-1.5 text-center text-xs font-medium text-[#FBF7EC]">
+        <div className="bg-gradient-to-r from-[#083A87] via-[#0057D9] to-[#2F5D3A] px-4 py-1.5 text-center text-xs font-semibold text-white">
           {settings.announcementBar}
         </div>
       )}
@@ -73,13 +73,13 @@ export function Navbar() {
             alt={settings.siteName}
             width={40}
             height={40}
-            className="h-10 w-10 rounded-full object-cover shadow-sm border border-[#DDE8D0]"
+            className="h-10 w-10 rounded-full border-2 border-[#0057D9]/25 bg-white object-cover shadow-sm"
           />
           <div>
-            <span className="block font-serif text-lg font-bold leading-none text-[#1B2A1F]">
+            <span className="block font-serif text-lg font-bold leading-none text-[#083A87]">
               {settings.siteName}
             </span>
-            <span className="text-[11px] font-semibold tracking-wider text-[#2F5D3A]">
+            <span className="text-[11px] font-bold tracking-wider text-[#0057D9]">
               ANUJ ORGANIC • FSSAI
             </span>
           </div>
@@ -90,10 +90,10 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm font-medium transition-colors hover:text-[#2F5D3A] ${
+              className={`text-sm font-medium transition-colors hover:text-[#0057D9] ${
                 pathname === link.href
-                  ? 'font-bold text-[#2F5D3A]'
-                  : 'text-[#1B2A1F]/80'
+                  ? 'border-b-2 border-[#0057D9] pb-0.5 font-bold text-[#0057D9]'
+                  : 'text-[#0F172A]/85'
               }`}
             >
               {link.label}
@@ -105,7 +105,7 @@ export function Navbar() {
           <Link
             href="/account/wishlist"
             aria-label="Wishlist"
-            className="hidden rounded-full p-2 text-[#1B2A1F]/80 transition hover:bg-[#DDE8D0]/60 hover:text-[#2F5D3A] sm:inline-flex"
+            className="hidden rounded-full p-2 text-[#0F172A]/80 transition hover:bg-[#EFF6FF] hover:text-[#0057D9] sm:inline-flex"
           >
             <Heart className="h-5 w-5" />
           </Link>
@@ -113,11 +113,11 @@ export function Navbar() {
           <button
             onClick={() => setDrawerOpen(true)}
             aria-label="Open Cart"
-            className="relative rounded-full p-2 text-[#1B2A1F]/80 transition hover:bg-[#DDE8D0]/60 hover:text-[#2F5D3A]"
+            className="relative rounded-full p-2 text-[#0F172A]/80 transition hover:bg-[#EFF6FF] hover:text-[#0057D9]"
           >
             <ShoppingBag className="h-5 w-5" />
             {itemCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#2F5D3A] px-1 text-[11px] font-bold text-[#FBF7EC]">
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#0057D9] px-1 text-[11px] font-bold text-white shadow-sm">
                 {itemCount}
               </span>
             )}
@@ -126,13 +126,13 @@ export function Navbar() {
           {user ? (
             <div className="hidden items-center gap-2 sm:flex">
               <Link href="/account/mlm">
-                <Button variant="secondary" size="sm" className="gap-1.5">
+                <Button size="sm" className="gap-1.5 rounded-full bg-[#0057D9] text-white hover:bg-[#083A87]">
                   <Network className="h-4 w-4" />
                   Partner Hub
                 </Button>
               </Link>
               <Link href="/account/profile">
-                <Button variant="outline" size="sm" className="gap-1.5">
+                <Button variant="outline" size="sm" className="gap-1.5 border-[#BFDBFE] text-[#083A87] hover:bg-[#EFF6FF]">
                   <User className="h-4 w-4" />
                   {user.name.split(' ')[0]}
                 </Button>
@@ -148,12 +148,12 @@ export function Navbar() {
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
               <Link href="/login">
-                <Button variant="ghost" size="sm" className="text-[#1B2A1F] hover:bg-[#DDE8D0]/60">
+                <Button variant="ghost" size="sm" className="font-semibold text-[#083A87] hover:bg-[#EFF6FF]">
                   Login
                 </Button>
               </Link>
               <Link href="/register">
-                <Button size="sm" className="rounded-full bg-[#2F5D3A] px-4 text-[#FBF7EC] hover:bg-[#1B2A1F]">
+                <Button size="sm" className="rounded-full bg-[#0057D9] px-4 font-semibold text-white shadow-sm hover:bg-[#083A87]">
                   Join / Sign Up
                 </Button>
               </Link>
@@ -171,7 +171,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-[#DDE8D0] bg-[#FBF7EC] px-4 py-4 lg:hidden">
+        <div className="border-t border-[#BFDBFE] bg-white px-4 py-4 lg:hidden">
           <div className="flex flex-col space-y-3">
             {navLinks.map((link) => (
               <Link

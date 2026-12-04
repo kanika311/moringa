@@ -42,16 +42,16 @@ export function FaqAccordionSection({ faqs }: { faqs: FaqAccordionItem[] }) {
       <MotionReveal>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2F5D3A]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0057D9]">
               Common Questions
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#1B2A1F] sm:text-4xl">
+            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#0F172A] sm:text-4xl">
               Frequently Asked Questions
             </h2>
           </div>
           <Link
             href="/pages/faq"
-            className="text-sm font-semibold text-[#2F5D3A] underline-offset-4 hover:underline"
+            className="text-sm font-bold text-[#0057D9] underline-offset-4 hover:text-[#083A87] hover:underline"
           >
             All FAQs →
           </Link>
@@ -63,18 +63,18 @@ export function FaqAccordionSection({ faqs }: { faqs: FaqAccordionItem[] }) {
             return (
               <div
                 key={faq._id}
-                className="overflow-hidden rounded-2xl border border-[#DDE8D0] bg-white shadow-sm"
+                className="overflow-hidden rounded-2xl border border-[#BFDBFE]/80 bg-white shadow-sm"
               >
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen ? '' : faq._id)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left"
+                  className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left hover:bg-[#F8FAFC]"
                 >
-                  <span className="font-serif text-lg font-semibold text-[#1B2A1F]">
+                  <span className="font-serif text-lg font-semibold text-[#0F172A]">
                     {faq.question}
                   </span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-[#2F5D3A] transition-transform duration-300 ${
+                    className={`h-5 w-5 shrink-0 text-[#0057D9] transition-transform duration-300 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -88,7 +88,7 @@ export function FaqAccordionSection({ faqs }: { faqs: FaqAccordionItem[] }) {
                       transition={{ duration: 0.25 }}
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-[#DDE8D0] bg-[#FBF7EC]/60 px-6 py-4 text-sm leading-relaxed text-[#1B2A1F]/80 sm:text-base">
+                      <div className="border-t border-[#DBEAFE] bg-[#F4F8FD] px-6 py-4 text-sm leading-relaxed text-[#1E293B] sm:text-base">
                         {faq.answer}
                       </div>
                     </motion.div>

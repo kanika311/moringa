@@ -30,10 +30,10 @@ export function FeaturedCarousel({ products }: { products: HomeProductItem[] }) 
       <MotionReveal>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2F5D3A]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0057D9]">
               Curated Harvests
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#1B2A1F] sm:text-4xl">
+            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#0F172A] sm:text-4xl">
               Featured Moringa Products
             </h2>
           </div>
@@ -43,7 +43,7 @@ export function FeaturedCarousel({ products }: { products: HomeProductItem[] }) 
               type="button"
               onClick={() => scrollBy(-320)}
               aria-label="Scroll featured products left"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DDE8D0] bg-white text-[#2F5D3A] transition hover:bg-[#2F5D3A] hover:text-[#FBF7EC]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#BFDBFE] bg-white text-[#0057D9] transition hover:bg-[#0057D9] hover:text-white"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -51,7 +51,7 @@ export function FeaturedCarousel({ products }: { products: HomeProductItem[] }) 
               type="button"
               onClick={() => scrollBy(320)}
               aria-label="Scroll featured products right"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DDE8D0] bg-white text-[#2F5D3A] transition hover:bg-[#2F5D3A] hover:text-[#FBF7EC]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#BFDBFE] bg-white text-[#0057D9] transition hover:bg-[#0057D9] hover:text-white"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -69,11 +69,11 @@ export function FeaturedCarousel({ products }: { products: HomeProductItem[] }) 
             return (
               <div
                 key={p.id}
-                className="group flex w-[275px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-[#DDE8D0] bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg sm:w-[295px]"
+                className="group flex w-[275px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-[#BFDBFE]/80 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0057D9] hover:shadow-lg sm:w-[295px]"
               >
                 <Link
                   href={`/product/${p.slug}`}
-                  className="relative aspect-square overflow-hidden rounded-2xl bg-[#FBF7EC]"
+                  className="relative aspect-square overflow-hidden rounded-2xl bg-gradient-to-br from-[#EFF6FF] to-[#FBF7EC]"
                 >
                   <Image
                     src={p.image}
@@ -85,7 +85,7 @@ export function FeaturedCarousel({ products }: { products: HomeProductItem[] }) 
                   />
                   <div className="absolute left-3 top-3 flex flex-col gap-1">
                     {discountPct > 0 && (
-                      <span className="rounded-full bg-[#2F5D3A] px-2.5 py-0.5 text-[11px] font-bold text-[#FBF7EC]">
+                      <span className="rounded-full bg-[#0057D9] px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
                         {discountPct}% OFF
                       </span>
                     )}
@@ -98,27 +98,27 @@ export function FeaturedCarousel({ products }: { products: HomeProductItem[] }) 
                 </Link>
 
                 <div className="mt-4 flex flex-1 flex-col">
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#2F5D3A]">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#0057D9]">
                     <span>{p.category}</span>
-                    <span>{p.weight}</span>
+                    <span className="text-[#2F5D3A]">{p.weight}</span>
                   </div>
                   <Link
                     href={`/product/${p.slug}`}
-                    className="mt-1.5 line-clamp-2 font-serif text-lg font-semibold leading-snug text-[#1B2A1F] hover:text-[#2F5D3A]"
+                    className="mt-1.5 line-clamp-2 font-serif text-lg font-semibold leading-snug text-[#0F172A] hover:text-[#0057D9]"
                   >
                     {p.name}
                   </Link>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#1B2A1F]/70">
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#475569]">
                     {p.shortDescription}
                   </p>
 
                   <div className="mt-auto pt-4">
                     <div className="flex items-baseline gap-2">
-                      <span className="font-serif text-xl font-bold text-[#2F5D3A]">
+                      <span className="font-serif text-xl font-bold text-[#083A87]">
                         {formatCurrency(p.price)}
                       </span>
                       {p.mrp > p.price && (
-                        <span className="text-sm text-[#1B2A1F]/45 line-through">
+                        <span className="text-sm text-[#64748B] line-through">
                           {formatCurrency(p.mrp)}
                         </span>
                       )}
@@ -127,7 +127,7 @@ export function FeaturedCarousel({ products }: { products: HomeProductItem[] }) 
                     <button
                       type="button"
                       onClick={() => handleAdd(p)}
-                      className="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-[#2F5D3A] bg-[#2F5D3A] text-sm font-semibold text-[#FBF7EC] transition-colors hover:bg-[#1B2A1F]"
+                      className="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#2F5D3A] text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0057D9]"
                     >
                       <ShoppingBag className="h-4 w-4" />
                       Add to Cart

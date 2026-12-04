@@ -33,7 +33,8 @@ const FARM_STEPS = [
     detail:
       'Skip middlemen warehouses. Order with UPI QR, Razorpay, Wallet, or Cash on Delivery with downloadable GST tax invoices.',
     stat: 'Pan-India COD & UPI',
-    bg: 'from-[#FBF7EC] to-[#E9DFC0]',
+    bg: 'from-[#EFF6FF] to-[#DBEAFE]',
+    isBlue: true,
     icon: PackageCheck,
   },
   {
@@ -43,7 +44,8 @@ const FARM_STEPS = [
     detail:
       'Every eligible purchase credits Business Volume (BV) across up to 5 network levels with instant ledger tracking and UPI/Bank withdrawals.',
     stat: 'Up to 5 Levels',
-    bg: 'from-[#DDE8D0] to-[#C8DBB4]',
+    bg: 'from-[#EFF6FF] via-[#EBF5EC] to-[#D1FAE5]',
+    isBlue: true,
     icon: Network,
   },
 ];
@@ -56,15 +58,12 @@ export function FarmToHomeStory() {
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
       <MotionReveal>
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2F5D3A]">
-            Crafted by Anuj Organic &amp; Natural Product
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0057D9]">
+            Transparent Sourcing &amp; Network
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-[#1B2A1F] sm:text-4xl">
+          <h2 className="mt-2 font-serif text-3xl font-semibold text-[#0F172A] sm:text-4xl">
             From Farm to Home
           </h2>
-          <p className="mt-2 text-base text-[#1B2A1F]/75">
-            Scroll through our four-stage organic manufacturing and partner fulfillment journey.
-          </p>
         </div>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start">
@@ -72,6 +71,7 @@ export function FarmToHomeStory() {
           <div className="space-y-6 lg:col-span-6">
             {FARM_STEPS.map((item, idx) => {
               const isSelected = idx === activeIndex;
+              const useBlue = 'isBlue' in item && item.isBlue;
               return (
                 <motion.div
                   key={item.step}
@@ -80,26 +80,38 @@ export function FarmToHomeStory() {
                   onClick={() => setActiveIndex(idx)}
                   className={`cursor-pointer rounded-3xl border p-6 transition-all duration-300 ${
                     isSelected
-                      ? 'border-[#2F5D3A] bg-white shadow-lg'
-                      : 'border-[#DDE8D0] bg-[#FBF7EC]/70 opacity-75 hover:opacity-100'
+                      ? useBlue
+                        ? 'border-[#0057D9] bg-white shadow-lg ring-1 ring-[#0057D9]/15'
+                        : 'border-[#2F5D3A] bg-white shadow-lg'
+                      : 'border-[#DDE8D0] bg-white/80 opacity-80 hover:opacity-100'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <span
                       className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold ${
                         isSelected
-                          ? 'bg-[#2F5D3A] text-[#FBF7EC]'
-                          : 'bg-[#DDE8D0] text-[#2F5D3A]'
+                          ? useBlue
+                            ? 'bg-[#0057D9] text-white'
+                            : 'bg-[#2F5D3A] text-white'
+                          : useBlue
+                            ? 'bg-[#DBEAFE] text-[#083A87]'
+                            : 'bg-[#DDE8D0] text-[#2F5D3A]'
                       }`}
                     >
                       {item.step}
                     </span>
-                    <h3 className="font-serif text-xl font-semibold text-[#1B2A1F]">
+                    <h3 className="font-serif text-xl font-semibold text-[#0F172A]">
                       {item.title}
                     </h3>
                   </div>
-                  <p className="mt-3 text-base font-medium text-[#2F5D3A]">{item.summary}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#1B2A1F]/75">
+                  <p
+                    className={`mt-3 text-base font-semibold ${
+                      useBlue ? 'text-[#0057D9]' : 'text-[#2F5D3A]'
+                    }`}
+                  >
+                    {item.summary}
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#334155]">
                     {item.detail}
                   </p>
                 </motion.div>
@@ -116,13 +128,17 @@ export function FarmToHomeStory() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: -8 }}
                 transition={{ duration: 0.35 }}
-                className={`relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-3xl border border-[#DDE8D0] bg-gradient-to-br ${active.bg} p-8 shadow-xl sm:p-10`}
+                className={`relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-3xl border border-[#BFDBFE] bg-gradient-to-br ${active.bg} p-8 shadow-xl sm:p-10`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-[#2F5D3A] px-4 py-1 text-xs font-bold text-[#FBF7EC]">
+                  <span
+                    className={`rounded-full px-4 py-1 text-xs font-bold text-white ${
+                      'isBlue' in active && active.isBlue ? 'bg-[#0057D9]' : 'bg-[#2F5D3A]'
+                    }`}
+                  >
                     Stage {active.step} / 04
                   </span>
-                  <span className="rounded-full bg-white/90 px-4 py-1 text-xs font-bold text-[#2F5D3A]">
+                  <span className="rounded-full bg-white/95 px-4 py-1 text-xs font-bold text-[#083A87] shadow-sm">
                     {active.stat}
                   </span>
                 </div>
@@ -131,14 +147,16 @@ export function FarmToHomeStory() {
                   <motion.div
                     animate={{ y: [0, -8, 0] }}
                     transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut' }}
-                    className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-white bg-[#2F5D3A] text-[#FBF7EC] shadow-xl"
+                    className={`flex h-28 w-28 items-center justify-center rounded-full border-4 border-white text-white shadow-xl ${
+                      'isBlue' in active && active.isBlue ? 'bg-[#0057D9]' : 'bg-[#2F5D3A]'
+                    }`}
                   >
-                    <active.icon className="h-12 w-12 text-[#8DBF5A]" />
+                    <active.icon className="h-12 w-12 text-white" />
                   </motion.div>
-                  <h4 className="mt-6 font-serif text-2xl font-semibold text-[#1B2A1F] sm:text-3xl">
+                  <h4 className="mt-6 font-serif text-2xl font-semibold text-[#0F172A] sm:text-3xl">
                     {active.title}
                   </h4>
-                  <p className="mt-3 max-w-md text-base leading-relaxed text-[#1B2A1F]/80">
+                  <p className="mt-3 max-w-md text-base leading-relaxed text-[#1E293B]">
                     {active.detail}
                   </p>
                 </div>
@@ -151,7 +169,7 @@ export function FarmToHomeStory() {
                       onClick={() => setActiveIndex(i)}
                       aria-label={`Select stage ${s.step}`}
                       className={`h-2 rounded-full transition-all ${
-                        i === activeIndex ? 'w-8 bg-[#2F5D3A]' : 'w-2 bg-[#2F5D3A]/30'
+                        i === activeIndex ? 'w-8 bg-[#0057D9]' : 'w-2 bg-[#083A87]/25'
                       }`}
                     />
                   ))}

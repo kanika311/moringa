@@ -13,16 +13,16 @@ export function CategoryGrid() {
       <MotionReveal>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2F5D3A]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0057D9]">
               Six Pure Forms
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#1B2A1F] sm:text-4xl">
+            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#0F172A] sm:text-4xl">
               Shop by Moringa Category
             </h2>
           </div>
           <Link
             href="/shop"
-            className="text-sm font-semibold text-[#2F5D3A] underline-offset-4 hover:underline"
+            className="text-sm font-bold text-[#0057D9] underline-offset-4 hover:text-[#083A87] hover:underline"
           >
             Browse All Products →
           </Link>
@@ -33,9 +33,9 @@ export function CategoryGrid() {
             <Link
               key={cat.slug}
               href={`/shop?category=${cat.slug}`}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#DDE8D0] bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#8DBF5A] hover:shadow-md"
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#BFDBFE]/80 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0057D9] hover:shadow-md"
             >
-              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#FBF7EC]">
+              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#EFF6FF] to-[#FBF7EC]">
                 <Image
                   src={cat.image}
                   alt={cat.name}
@@ -47,12 +47,12 @@ export function CategoryGrid() {
               </div>
               <div className="mt-3 flex items-center justify-between">
                 <div>
-                  <h3 className="font-serif text-base font-semibold text-[#1B2A1F]">
+                  <h3 className="font-serif text-base font-semibold text-[#0F172A] group-hover:text-[#083A87]">
                     {cat.name}
                   </h3>
-                  <p className="text-xs text-[#1B2A1F]/65">{cat.tagline}</p>
+                  <p className="text-xs text-[#475569]">{cat.tagline}</p>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-[#2F5D3A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-4 w-4 text-[#0057D9] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </Link>
           ))}

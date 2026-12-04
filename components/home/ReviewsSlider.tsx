@@ -55,20 +55,20 @@ export function ReviewsSlider({ reviews }: { reviews: ReviewSlideItem[] }) {
   const current = list[index % list.length];
 
   return (
-    <section className="bg-[#DDE8D0]/45 py-16">
+    <section className="bg-gradient-to-b from-[#EFF6FF]/85 to-[#DDE8D0]/45 py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <MotionReveal>
           <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2F5D3A]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0057D9]">
               Community Stories
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#1B2A1F] sm:text-4xl">
+            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#0F172A] sm:text-4xl">
               Loved Across Kitchens &amp; Networks
             </h2>
           </div>
 
-          <div className="relative mt-10 rounded-3xl border border-[#DDE8D0] bg-white p-8 shadow-sm sm:p-12">
-            <Quote className="mx-auto h-8 w-8 text-[#8DBF5A]" />
+          <div className="relative mt-10 rounded-3xl border border-[#BFDBFE] bg-white p-8 shadow-sm sm:p-12">
+            <Quote className="mx-auto h-8 w-8 text-[#0057D9]" />
 
             <AnimatePresence mode="wait">
               <motion.div
@@ -84,11 +84,11 @@ export function ReviewsSlider({ reviews }: { reviews: ReviewSlideItem[] }) {
                     <Star key={i} className="h-5 w-5 fill-amber-500" />
                   ))}
                 </div>
-                <p className="mx-auto mt-5 max-w-2xl font-serif text-xl leading-relaxed text-[#1B2A1F] sm:text-2xl">
+                <p className="mx-auto mt-5 max-w-2xl font-serif text-xl leading-relaxed text-[#0F172A] sm:text-2xl">
                   &ldquo;{current.quote}&rdquo;
                 </p>
-                <p className="mt-6 text-base font-bold text-[#2F5D3A]">{current.name}</p>
-                <p className="text-sm text-[#1B2A1F]/65">{current.roleOrCity}</p>
+                <p className="mt-6 text-base font-bold text-[#083A87]">{current.name}</p>
+                <p className="text-sm text-[#475569]">{current.roleOrCity}</p>
               </motion.div>
             </AnimatePresence>
 
@@ -98,7 +98,7 @@ export function ReviewsSlider({ reviews }: { reviews: ReviewSlideItem[] }) {
                   type="button"
                   onClick={() => setIndex((prev) => (prev - 1 + list.length) % list.length)}
                   aria-label="Previous review"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DDE8D0] text-[#2F5D3A] transition hover:bg-[#2F5D3A] hover:text-[#FBF7EC]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#BFDBFE] text-[#0057D9] transition hover:bg-[#0057D9] hover:text-white"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -110,7 +110,7 @@ export function ReviewsSlider({ reviews }: { reviews: ReviewSlideItem[] }) {
                       onClick={() => setIndex(i)}
                       aria-label={`Review ${i + 1}`}
                       className={`h-2.5 rounded-full transition-all ${
-                        i === index ? 'w-7 bg-[#2F5D3A]' : 'w-2.5 bg-[#DDE8D0]'
+                        i === index ? 'w-7 bg-[#0057D9]' : 'w-2.5 bg-[#BFDBFE]'
                       }`}
                     />
                   ))}
@@ -119,7 +119,7 @@ export function ReviewsSlider({ reviews }: { reviews: ReviewSlideItem[] }) {
                   type="button"
                   onClick={() => setIndex((prev) => (prev + 1) % list.length)}
                   aria-label="Next review"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DDE8D0] text-[#2F5D3A] transition hover:bg-[#2F5D3A] hover:text-[#FBF7EC]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#BFDBFE] text-[#0057D9] transition hover:bg-[#0057D9] hover:text-white"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>

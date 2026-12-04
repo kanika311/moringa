@@ -47,20 +47,18 @@ export function BenefitsSection() {
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
       <MotionReveal>
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2F5D3A]">
-            Nature&apos;s Miracle Leaf
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0057D9]">
+            Clean Nutrition &amp; Certified Quality
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-[#1B2A1F] sm:text-4xl">
+          <h2 className="mt-2 font-serif text-3xl font-semibold text-[#0F172A] sm:text-4xl">
             Why Choose Moringa Pure
           </h2>
-          <p className="mt-2 text-base text-[#1B2A1F]/75">
-            Click any card below to inspect how we craft purity and partner value.
-          </p>
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {BENEFITS.map((b) => {
+          {BENEFITS.map((b, idx) => {
             const isOpen = openId === b.id;
+            const useBlue = idx % 2 === 1;
             return (
               <div
                 key={b.id}
@@ -75,8 +73,10 @@ export function BenefitsSection() {
                 }}
                 className={`cursor-pointer rounded-3xl border p-6 transition-all duration-300 ${
                   isOpen
-                    ? 'border-[#2F5D3A] bg-white shadow-lg'
-                    : 'border-[#DDE8D0] bg-[#FBF7EC]/80 hover:border-[#8DBF5A] hover:bg-white'
+                    ? useBlue
+                      ? 'border-[#0057D9] bg-white shadow-lg ring-1 ring-[#0057D9]/15'
+                      : 'border-[#2F5D3A] bg-white shadow-lg'
+                    : 'border-[#BFDBFE]/70 bg-white/85 hover:border-[#0057D9] hover:bg-white'
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
@@ -84,23 +84,27 @@ export function BenefitsSection() {
                     <div
                       className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-colors ${
                         isOpen
-                          ? 'bg-[#2F5D3A] text-[#FBF7EC]'
-                          : 'bg-[#DDE8D0] text-[#2F5D3A]'
+                          ? useBlue
+                            ? 'bg-[#0057D9] text-white'
+                            : 'bg-[#2F5D3A] text-white'
+                          : useBlue
+                            ? 'bg-[#EFF6FF] text-[#0057D9]'
+                            : 'bg-[#DDE8D0] text-[#2F5D3A]'
                       }`}
                     >
                       <b.icon className="h-6 w-6" />
                     </div>
                     <div>
-                      <h3 className="font-serif text-xl font-semibold text-[#1B2A1F]">
+                      <h3 className="font-serif text-xl font-semibold text-[#0F172A]">
                         {b.title}
                       </h3>
-                      <p className="text-sm text-[#1B2A1F]/70">{b.subtitle}</p>
+                      <p className="text-sm text-[#475569]">{b.subtitle}</p>
                     </div>
                   </div>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-[#2F5D3A] transition-transform duration-300 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
+                    className={`h-5 w-5 shrink-0 transition-transform duration-300 ${
+                      useBlue ? 'text-[#0057D9]' : 'text-[#2F5D3A]'
+                    } ${isOpen ? 'rotate-180' : ''}`}
                   />
                 </div>
 
@@ -113,7 +117,7 @@ export function BenefitsSection() {
                       transition={{ duration: 0.25 }}
                       className="overflow-hidden"
                     >
-                      <p className="mt-4 border-t border-[#DDE8D0] pt-4 text-sm leading-relaxed text-[#1B2A1F]/80 sm:text-base">
+                      <p className="mt-4 border-t border-[#E2E8F0] pt-4 text-sm leading-relaxed text-[#1E293B] sm:text-base">
                         {b.expanded}
                       </p>
                     </motion.div>
