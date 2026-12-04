@@ -1,18 +1,29 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { DM_Sans, Fraunces } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/shared/Providers';
 
-const inter = Inter({ subsets: ['latin'] });
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-serif',
+  weight: ['500', '600', '700'],
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: {
-    default: 'Moringa Pure | Organic Moringa Superfoods & Wellness Network',
+    default: 'Moringa Pure | Anuj Organic & Natural Product',
     template: '%s | Moringa Pure',
   },
   description:
-    'Shop 100% organic shade-dried Moringa powder, capsules, herbal tea, cold-pressed oil, dried leaves, and seeds. Join our Wellness Partner referral network.',
+    'Organic shade-dried Moringa powder, capsules, herbal tea, cold-pressed oil, leaves, and seeds crafted by Anuj Organic & Natural Product (FSSAI Reg: 22724405000059).',
   openGraph: {
     type: 'website',
     locale: 'en_IN',
@@ -22,8 +33,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+    <html lang="en" className={`${dmSans.variable} ${fraunces.variable}`} suppressHydrationWarning>
+      <body className="font-sans bg-[#FBF7EC] text-[#1B2A1F]">
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -9,7 +9,18 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+      },
       colors: {
+        brand: {
+          deep: '#2F5D3A',
+          leaf: '#8DBF5A',
+          cream: '#FBF7EC',
+          sage: '#DDE8D0',
+          ink: '#1B2A1F',
+        },
         moringa: {
           50: '#F1F8E9',
           100: '#DCEDC8',

@@ -9,9 +9,9 @@ export function Footer() {
   const settings = useSettings();
 
   return (
-    <footer className="border-t border-royal-200 bg-gradient-to-br from-royal-900 via-[#0E3F66] to-moringa-900 text-moringa-50">
+    <footer className="border-t border-[#DDE8D0] bg-[#1B2A1F] text-[#FBF7EC]">
       {/* Trust Badges Strip */}
-      <div className="border-b border-white/10 bg-black/15">
+      <div className="border-b border-white/10 bg-[#2F5D3A]/60">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 sm:grid-cols-5 sm:px-6">
           <div className="flex items-center gap-3">
             <Leaf className="h-6 w-6 shrink-0 text-moringa-300" />
@@ -60,19 +60,19 @@ export function Footer() {
               alt={settings.siteName}
               className="h-10 w-10 rounded-full object-cover bg-white p-0.5"
             />
-            <span className="text-lg font-bold text-white">{settings.siteName}</span>
+            <span className="font-serif text-lg font-bold text-[#FBF7EC]">{settings.siteName}</span>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-moringa-200">
+          <p className="mt-3 text-sm leading-relaxed text-[#DDE8D0]">
             {settings.tagline}
           </p>
-          <p className="mt-3 text-xs leading-relaxed text-moringa-300">
+          <p className="mt-3 text-xs leading-relaxed text-[#8DBF5A]">
             Anuj Organic and Natural Product (ANOP) • Firosapur, Alawalpur, Jakhania, Ghazipur, Uttar Pradesh - 233305
           </p>
-          <div className="mt-3 rounded-xl border border-white/15 bg-black/20 p-3 text-xs space-y-1 text-moringa-100">
+          <div className="mt-3 rounded-xl border border-[#8DBF5A]/30 bg-[#2F5D3A]/40 p-3 text-xs space-y-1 text-[#FBF7EC]">
             <p className="font-semibold text-white">FSSAI License &amp; Registration</p>
-            <p>Registration ID: <span className="font-mono font-bold text-moringa-200">22724405000059</span></p>
-            <p>Authority User ID: <span className="font-mono font-bold text-moringa-200">109407</span></p>
-            <p className="text-[11px] text-moringa-300">Valid Upto: 17-03-2029 • Manufacturing &amp; Retailer</p>
+            <p>Registration ID: <span className="font-mono font-bold text-[#8DBF5A]">22724405000059</span></p>
+            <p>Authority User ID: <span className="font-mono font-bold text-[#8DBF5A]">109407</span></p>
+            <p className="text-[11px] text-[#DDE8D0]">Valid Upto: 17-03-2029 • Manufacturing &amp; Retailer</p>
           </div>
         </div>
 

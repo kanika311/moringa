@@ -13,6 +13,7 @@ const nextConfig = {
     serverComponentsExternalPackages: ['pdfkit', 'mongoose'],
   },
   images: {
+    dangerouslyAllowSVG: true,
     remotePatterns: [
       {
         protocol: 'https',

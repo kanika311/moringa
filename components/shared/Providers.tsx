@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MotionConfig } from 'framer-motion';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { CartProvider } from '@/contexts/CartContext';
@@ -20,25 +21,27 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <SettingsProvider>
-          <AuthProvider>
-            <CartProvider>
-              {children}
-              <Toaster
-                position="top-right"
-                toastOptions={{
-                  style: {
-                    borderRadius: '12px',
-                    background: '#1B5E20',
-                    color: '#fff',
-                  },
-                }}
-              />
-            </CartProvider>
-          </AuthProvider>
-        </SettingsProvider>
-      </ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <ThemeProvider>
+          <SettingsProvider>
+            <AuthProvider>
+              <CartProvider>
+                {children}
+                <Toaster
+                  position="top-right"
+                  toastOptions={{
+                    style: {
+                      borderRadius: '12px',
+                      background: '#2F5D3A',
+                      color: '#FBF7EC',
+                    },
+                  }}
+                />
+              </CartProvider>
+            </AuthProvider>
+          </SettingsProvider>
+        </ThemeProvider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

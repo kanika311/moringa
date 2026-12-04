@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -24,6 +25,16 @@ export function Navbar() {
   const { itemCount, setDrawerOpen } = useCart();
   const settings = useSettings();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  const isHome = pathname === '/';
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const navLinks = [
     { href: '/', label: 'Home' },
@@ -39,39 +50,50 @@ export function Navbar() {
     router.push('/');
   };
 
+  const headerClasses = isHome
+    ? `fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        scrolled
+          ? 'border-b border-[#DDE8D0] bg-[#FBF7EC]/95 backdrop-blur-md shadow-sm'
+          : 'border-b border-transparent bg-transparent'
+      }`
+    : 'sticky top-0 z-40 border-b border-[#DDE8D0] bg-[#FBF7EC]/95 backdrop-blur-md';
+
   return (
-    <header className="sticky top-0 z-40 border-b border-royal-100 bg-white/95 backdrop-blur">
-      {settings.announcementEnabled && settings.announcementBar && (
-        <div className="bg-gradient-to-r from-royal-800 via-royal-700 to-moringa-700 px-4 py-1.5 text-center text-xs font-medium text-white">
+    <header className={headerClasses}>
+      {settings.announcementEnabled && settings.announcementBar && (!isHome || scrolled) && (
+        <div className="bg-[#2F5D3A] px-4 py-1.5 text-center text-xs font-medium text-[#FBF7EC]">
           {settings.announcementBar}
         </div>
       )}
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={settings.logoUrl || '/images/logo.jpg'}
             alt={settings.siteName}
-            className="h-10 w-10 rounded-full object-cover shadow-sm border border-moringa-200"
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-full object-cover shadow-sm border border-[#DDE8D0]"
           />
           <div>
-            <span className="block text-lg font-bold leading-none text-moringa-900">
+            <span className="block font-serif text-lg font-bold leading-none text-[#1B2A1F]">
               {settings.siteName}
             </span>
-            <span className="text-[11px] font-medium tracking-wider text-moringa-600">
-              ORGANIC & NETWORK
+            <span className="text-[11px] font-semibold tracking-wider text-[#2F5D3A]">
+              ANUJ ORGANIC • FSSAI
             </span>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm font-medium transition-colors hover:text-moringa-700 ${
-                pathname === link.href ? 'text-moringa-700 font-semibold' : 'text-foreground/80'
+              className={`text-sm font-medium transition-colors hover:text-[#2F5D3A] ${
+                pathname === link.href
+                  ? 'font-bold text-[#2F5D3A]'
+                  : 'text-[#1B2A1F]/80'
               }`}
             >
               {link.label}
@@ -83,7 +105,7 @@ export function Navbar() {
           <Link
             href="/account/wishlist"
             aria-label="Wishlist"
-            className="hidden rounded-lg p-2 text-foreground/80 hover:bg-moringa-50 hover:text-moringa-700 sm:inline-flex"
+            className="hidden rounded-full p-2 text-[#1B2A1F]/80 transition hover:bg-[#DDE8D0]/60 hover:text-[#2F5D3A] sm:inline-flex"
           >
             <Heart className="h-5 w-5" />
           </Link>
@@ -91,11 +113,11 @@ export function Navbar() {
           <button
             onClick={() => setDrawerOpen(true)}
             aria-label="Open Cart"
-            className="relative rounded-lg p-2 text-foreground/80 hover:bg-moringa-50 hover:text-moringa-700"
+            className="relative rounded-full p-2 text-[#1B2A1F]/80 transition hover:bg-[#DDE8D0]/60 hover:text-[#2F5D3A]"
           >
             <ShoppingBag className="h-5 w-5" />
             {itemCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-moringa-700 px-1 text-[11px] font-bold text-white">
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#2F5D3A] px-1 text-[11px] font-bold text-[#FBF7EC]">
                 {itemCount}
               </span>
             )}
@@ -126,12 +148,14 @@ export function Navbar() {
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
               <Link href="/login">
-                <Button variant="ghost" size="sm">
+                <Button variant="ghost" size="sm" className="text-[#1B2A1F] hover:bg-[#DDE8D0]/60">
                   Login
                 </Button>
               </Link>
               <Link href="/register">
-                <Button size="sm">Join / Sign Up</Button>
+                <Button size="sm" className="rounded-full bg-[#2F5D3A] px-4 text-[#FBF7EC] hover:bg-[#1B2A1F]">
+                  Join / Sign Up
+                </Button>
               </Link>
             </div>
           )}
@@ -139,7 +163,7 @@ export function Navbar() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle Menu"
-            className="rounded-lg p-2 md:hidden"
+            className="rounded-lg p-2 text-[#1B2A1F] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -147,7 +171,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-moringa-100 bg-card px-4 py-4 md:hidden">
+        <div className="border-t border-[#DDE8D0] bg-[#FBF7EC] px-4 py-4 lg:hidden">
           <div className="flex flex-col space-y-3">
             {navLinks.map((link) => (
               <Link
