@@ -80,6 +80,7 @@ export function FeaturedCarousel({ products }: { products: HomeProductItem[] }) 
                     alt={p.name}
                     fill
                     sizes="295px"
+                    unoptimized={p.image.endsWith('.svg')}
                     className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute left-3 top-3 flex flex-col gap-1">

@@ -41,6 +41,7 @@ export function CategoryGrid() {
                   alt={cat.name}
                   fill
                   sizes="(max-width: 640px) 45vw, 180px"
+                  unoptimized={cat.image.endsWith('.svg')}
                   className="object-contain p-3 transition-transform duration-500 group-hover:scale-110"
                 />
               </div>

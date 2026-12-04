@@ -93,6 +93,7 @@ function ProductSensoryIllustration({ item }: { item: HeroProductConfig }) {
               width={180}
               height={180}
               priority
+              unoptimized={item.image.endsWith('.svg')}
               className="h-44 w-44 rounded-full object-contain"
             />
           </div>
@@ -116,6 +117,7 @@ function ProductSensoryIllustration({ item }: { item: HeroProductConfig }) {
               width={180}
               height={180}
               priority
+              unoptimized={item.image.endsWith('.svg')}
               className="h-44 w-44 rounded-full object-contain"
             />
           </div>
@@ -143,6 +145,7 @@ function ProductSensoryIllustration({ item }: { item: HeroProductConfig }) {
               width={180}
               height={180}
               priority
+              unoptimized={item.image.endsWith('.svg')}
               className="h-44 w-44 rounded-full object-contain"
             />
           </div>
@@ -167,6 +170,7 @@ function ProductSensoryIllustration({ item }: { item: HeroProductConfig }) {
               width={180}
               height={180}
               priority
+              unoptimized={item.image.endsWith('.svg')}
               className="h-44 w-44 rounded-full object-contain"
             />
           </div>

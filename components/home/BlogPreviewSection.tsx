@@ -78,6 +78,7 @@ export function BlogPreviewSection({ blogs }: { blogs: HomeBlogItem[] }) {
                   alt={post.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 400px"
+                  unoptimized={(post.coverImage || '/images/placeholder-product.svg').endsWith('.svg')}
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
