@@ -14,23 +14,44 @@ import {
 import { connectDB } from './db';
 import type { AdminActor, CustomerActor } from '@/types';
 
-const isProd = process.env.NODE_ENV === 'production';
+function shouldUseSecureCookie(req?: Request): boolean {
+  if (req) {
+    const forwardedProto = req.headers.get('x-forwarded-proto');
+    if (forwardedProto) {
+      return forwardedProto.split(',')[0].trim() === 'https';
+    }
+    try {
+      const url = new URL(req.url);
+      if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
+        return false;
+      }
+      return url.protocol === 'https:';
+    } catch {
+      // Fallback below
+    }
+  }
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || '';
+  if (appUrl.startsWith('http://')) return false;
+  return process.env.NODE_ENV === 'production' && appUrl.startsWith('https://');
+}
 
 export function setCustomerCookies(
   response: NextResponse,
   accessToken: string,
-  refreshToken: string
+  refreshToken: string,
+  req?: Request
 ) {
+  const secure = shouldUseSecureCookie(req);
   response.cookies.set(CUSTOMER_ACCESS_COOKIE, accessToken, {
     httpOnly: true,
-    secure: isProd,
+    secure,
     sameSite: 'lax',
     path: '/',
     maxAge: 60 * 15,
   });
   response.cookies.set(CUSTOMER_REFRESH_COOKIE, refreshToken, {
     httpOnly: true,
-    secure: isProd,
+    secure,
     sameSite: 'lax',
     path: '/',
     maxAge: 60 * 60 * 24 * 7,
@@ -45,18 +66,20 @@ export function clearCustomerCookies(response: NextResponse) {
 export function setAdminCookies(
   response: NextResponse,
   accessToken: string,
-  refreshToken: string
+  refreshToken: string,
+  req?: Request
 ) {
+  const secure = shouldUseSecureCookie(req);
   response.cookies.set(ADMIN_ACCESS_COOKIE, accessToken, {
     httpOnly: true,
-    secure: isProd,
+    secure,
     sameSite: 'lax',
     path: '/',
     maxAge: 60 * 15,
   });
   response.cookies.set(ADMIN_REFRESH_COOKIE, refreshToken, {
     httpOnly: true,
-    secure: isProd,
+    secure,
     sameSite: 'lax',
     path: '/',
     maxAge: 60 * 60 * 24 * 7,

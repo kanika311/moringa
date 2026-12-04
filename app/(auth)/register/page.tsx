@@ -29,16 +29,31 @@ function RegisterForm() {
       const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify(form),
       });
-      const json = await res.json();
+      const rawText = await res.text();
+      let json: { message?: string } | null = null;
+      try {
+        json = rawText ? (JSON.parse(rawText) as { message?: string }) : null;
+      } catch {
+        json = null;
+      }
       if (!res.ok) {
-        toast.error(json.message || 'Registration failed');
+        toast.error(json?.message || 'Registration failed');
         return;
       }
       await refreshUser();
       toast.success('Account created! Welcome to Moringa Pure.');
-      router.push(sp.get('redirect') || '/account/mlm');
+      const rawRedirect = sp.get('redirect');
+      const target =
+        rawRedirect && rawRedirect.startsWith('/') && !rawRedirect.startsWith('//')
+          ? rawRedirect
+          : '/account/mlm';
+      router.refresh();
+      window.location.assign(target);
+    } catch {
+      toast.error('Unable to create account right now. Please try again.');
     } finally {
       setLoading(false);
     }

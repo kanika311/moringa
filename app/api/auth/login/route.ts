@@ -10,7 +10,7 @@ export const POST = apiHandler(
     schema: loginSchema,
     rateLimit: { limit: 20, windowMs: 60_000 },
   },
-  async ({ body }) => {
+  async ({ req, body }) => {
     const user = await User.findOne({ email: body.email }).select('+passwordHash');
     if (!user) {
       throw new AppError('Invalid email or password', 401);
@@ -41,7 +41,7 @@ export const POST = apiHandler(
       },
       'Logged in successfully'
     );
-    setCustomerCookies(response, accessToken, refreshToken);
+    setCustomerCookies(response, accessToken, refreshToken, req);
     return response;
   }
 );

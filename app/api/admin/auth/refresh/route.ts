@@ -44,6 +44,6 @@ export const POST = apiHandler({ auth: 'none' }, async ({ req }) => {
     },
     'Admin session refreshed'
   );
-  setAdminCookies(response, accessToken, refreshToken);
+  setAdminCookies(response, accessToken, refreshToken, req);
   return response;
 });

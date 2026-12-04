@@ -20,15 +20,25 @@ export default function AdminLoginPage() {
       const res = await fetch('/api/admin/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({ email, password }),
       });
-      const json = await res.json();
+      const rawText = await res.text();
+      let json: { message?: string } | null = null;
+      try {
+        json = rawText ? (JSON.parse(rawText) as { message?: string }) : null;
+      } catch {
+        json = null;
+      }
       if (!res.ok) {
-        toast.error(json.message || 'Invalid admin credentials');
+        toast.error(json?.message || 'Invalid admin credentials');
         return;
       }
       toast.success('Welcome to Moringa Admin');
-      router.push('/admin/dashboard');
+      router.refresh();
+      window.location.assign('/admin/dashboard');
+    } catch {
+      toast.error('Unable to reach admin portal. Please try again.');
     } finally {
       setLoading(false);
     }

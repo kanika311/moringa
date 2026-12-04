@@ -40,6 +40,6 @@ export const POST = apiHandler({ auth: 'none' }, async ({ req }) => {
     },
     'Session refreshed'
   );
-  setCustomerCookies(response, accessToken, refreshToken);
+  setCustomerCookies(response, accessToken, refreshToken, req);
   return response;
 });

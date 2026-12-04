@@ -13,7 +13,7 @@ export const POST = apiHandler(
     schema: registerSchema,
     rateLimit: { limit: 15, windowMs: 60_000 },
   },
-  async ({ body }) => {
+  async ({ req, body }) => {
     const existing = await User.findOne({ email: body.email });
     if (existing) {
       throw new AppError('An account with this email already exists', 409);
@@ -82,7 +82,7 @@ export const POST = apiHandler(
       'Account registered successfully',
       201
     );
-    setCustomerCookies(response, accessToken, refreshToken);
+    setCustomerCookies(response, accessToken, refreshToken, req);
     return response;
   }
 );

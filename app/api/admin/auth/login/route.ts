@@ -11,7 +11,7 @@ export const POST = apiHandler(
     schema: loginSchema,
     rateLimit: { limit: 15, windowMs: 60_000 },
   },
-  async ({ body }) => {
+  async ({ req, body }) => {
     const admin = await Admin.findOne({ email: body.email })
       .select('+passwordHash')
       .populate('roleId');
@@ -58,7 +58,7 @@ export const POST = apiHandler(
       },
       'Admin login successful'
     );
-    setAdminCookies(response, accessToken, refreshToken);
+    setAdminCookies(response, accessToken, refreshToken, req);
     return response;
   }
 );
