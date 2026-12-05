@@ -2,15 +2,20 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { LogIn, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useAuth } from '@/hooks/useAuth';
 import { useCart } from '@/hooks/useCart';
 import { formatCurrency } from '@/lib/utils';
 
 export function CartDrawer() {
+  const pathname = usePathname();
+  const { user, loading: authLoading } = useAuth();
   const {
     summary,
+    loading,
     drawerOpen,
     setDrawerOpen,
     updateQuantity,
@@ -20,6 +25,8 @@ export function CartDrawer() {
   const [couponInput, setCouponInput] = useState('');
 
   if (!drawerOpen) return null;
+
+  const loginRedirect = `/login?redirect=${encodeURIComponent(pathname || '/')}`;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-sm">
@@ -39,7 +46,33 @@ export function CartDrawer() {
         </div>
 
         <div className="flex-1 overflow-y-auto p-5">
-          {summary.items.length === 0 ? (
+          {!authLoading && !user ? (
+            <div className="flex h-full flex-col items-center justify-center text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EFF6FF] text-[#0057D9]">
+                <LogIn className="h-7 w-7" />
+              </div>
+              <p className="mt-4 text-base font-bold text-[#0F172A]">Sign in to use your cart</p>
+              <p className="mt-1.5 max-w-xs text-sm text-muted-foreground">
+                Please login to add organic moringa products, apply coupons, and save your cart.
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+                <Link href={loginRedirect} onClick={() => setDrawerOpen(false)}>
+                  <Button className="bg-[#0057D9] text-white hover:bg-[#083A87]">Login</Button>
+                </Link>
+                <Link
+                  href={`/register?redirect=${encodeURIComponent(pathname || '/')}`}
+                  onClick={() => setDrawerOpen(false)}
+                >
+                  <Button variant="outline">Create Account</Button>
+                </Link>
+              </div>
+            </div>
+          ) : loading && summary.items.length === 0 ? (
+            <div className="flex h-full flex-col items-center justify-center text-center">
+              <ShoppingBag className="h-10 w-10 animate-pulse text-moringa-400" />
+              <p className="mt-3 text-sm font-medium text-muted-foreground">Loading your cart...</p>
+            </div>
+          ) : summary.items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
               <ShoppingBag className="h-12 w-12 text-moringa-300" />
               <p className="mt-3 font-medium">Your cart is empty</p>

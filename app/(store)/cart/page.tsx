@@ -6,18 +6,43 @@ import { Minus, Plus, Trash2 } from 'lucide-react';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useAuth } from '@/hooks/useAuth';
 import { useCart } from '@/hooks/useCart';
 import { formatCurrency } from '@/lib/utils';
 
 export default function CartPage() {
-  const { summary, updateQuantity, removeItem, applyCoupon } = useCart();
+  const { user, loading: authLoading } = useAuth();
+  const { summary, loading, updateQuantity, removeItem, applyCoupon } = useCart();
   const [couponInput, setCouponInput] = useState('');
+
+  if (!authLoading && !user) {
+    return (
+      <div className="mx-auto max-w-xl px-4 py-16 text-center">
+        <h1 className="text-2xl font-bold text-[#0F172A]">Sign in to View Your Cart</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Please login to add organic moringa products and manage your cart.
+        </p>
+        <div className="mt-6 flex justify-center gap-3">
+          <Link href="/login?redirect=/cart">
+            <Button className="bg-[#0057D9] text-white hover:bg-[#083A87]">Login</Button>
+          </Link>
+          <Link href="/register?redirect=/cart">
+            <Button variant="outline">Create Account</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <h1 className="text-3xl font-extrabold text-moringa-900">Shopping Cart</h1>
 
-      {summary.items.length === 0 ? (
+      {loading && summary.items.length === 0 ? (
+        <div className="mt-8 rounded-2xl border bg-card p-8 text-center text-sm text-muted-foreground">
+          Loading your cart...
+        </div>
+      ) : summary.items.length === 0 ? (
         <div className="mt-8">
           <EmptyState
             title="Your shopping cart is empty"
