@@ -208,12 +208,12 @@ export function KumoHeroSelector({
 
   return (
     <section
-      className={`relative overflow-hidden bg-gradient-to-br ${active.bgGradient} pt-20 pb-12 transition-colors duration-700 sm:pt-28 sm:pb-24`}
+      className={`relative overflow-hidden bg-gradient-to-br ${active.bgGradient} pt-24 pb-12 transition-colors duration-700 sm:pt-28 sm:pb-24`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Top Product Switcher Pills */}
-        <div className="mb-8 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#BFDBFE] bg-white/90 p-1.5 shadow-sm backdrop-blur-md sm:inline-flex sm:flex-wrap sm:gap-2 sm:rounded-full">
+        {/* Top Product Switcher Pills (Desktop / Tablet only) */}
+        <div className="hidden md:mb-10 md:flex md:flex-wrap md:items-center md:justify-between md:gap-4">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#BFDBFE] bg-white/90 p-1.5 shadow-sm backdrop-blur-md">
             {HERO_PRODUCTS.map((item) => {
               const isSelected = item.key === active.key;
               return (
@@ -222,7 +222,7 @@ export function KumoHeroSelector({
                   type="button"
                   onClick={() => setSelectedKey(item.key)}
                   onMouseEnter={() => setSelectedKey(item.key)}
-                  className={`rounded-xl px-2.5 py-2 text-xs font-semibold transition-all duration-300 sm:rounded-full sm:px-4 sm:text-sm ${
+                  className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 ${
                     isSelected
                       ? 'bg-[#0057D9] text-white shadow-md shadow-[#0057D9]/25'
                       : 'text-[#0F172A]/80 hover:bg-[#EFF6FF] hover:text-[#0057D9]'
@@ -234,9 +234,9 @@ export function KumoHeroSelector({
             })}
           </div>
 
-          <span className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-xl border border-[#BFDBFE] bg-white/90 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#083A87] shadow-sm sm:rounded-full sm:px-4 sm:text-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFDBFE] bg-white/90 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#083A87] shadow-sm">
             <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#0057D9]" />
-            <span className="leading-snug">Anuj Organic &amp; Natural Product • Ghazipur, UP</span>
+            <span>Anuj Organic &amp; Natural Product • Ghazipur, UP</span>
           </span>
         </div>
 
