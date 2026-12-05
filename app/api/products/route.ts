@@ -1,9 +1,11 @@
 import { apiHandler, apiSuccess } from '@/lib/api';
-import { parsePagination } from '@/lib/utils';
+import { escapeRegex, parsePagination } from '@/lib/utils';
 import { Category } from '@/models/Category';
 import { Product } from '@/models/Product';
 
-export const GET = apiHandler({ auth: 'none' }, async ({ req }) => {
+export const GET = apiHandler(
+  { auth: 'none', rateLimit: { limit: 120, windowMs: 60_000 } },
+  async ({ req }) => {
   const sp = req.nextUrl.searchParams;
   const { page, limit, skip } = parsePagination(sp);
 
@@ -19,8 +21,9 @@ export const GET = apiHandler({ auth: 'none' }, async ({ req }) => {
     }
   }
 
-  const search = sp.get('q')?.trim();
-  if (search) {
+  const rawSearch = sp.get('q')?.trim();
+  if (rawSearch) {
+    const search = escapeRegex(rawSearch.slice(0, 100));
     query.$or = [
       { name: { $regex: search, $options: 'i' } },
       { shortDescription: { $regex: search, $options: 'i' } },
@@ -66,11 +69,13 @@ export const GET = apiHandler({ auth: 'none' }, async ({ req }) => {
     Product.countDocuments(query),
   ]);
 
-  return apiSuccess({
+  const response = apiSuccess({
     items,
     total,
     page,
     limit,
     totalPages: Math.ceil(total / limit),
   });
+  response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+  return response;
 });

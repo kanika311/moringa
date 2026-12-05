@@ -1,7 +1,9 @@
 import { apiHandler, apiSuccess, AppError } from '@/lib/api';
 import { Order } from '@/models/Order';
 
-export const GET = apiHandler({ auth: 'none' }, async ({ req }) => {
+export const GET = apiHandler(
+  { auth: 'none', rateLimit: { limit: 20, windowMs: 60_000 } },
+  async ({ req }) => {
   const orderNumber = req.nextUrl.searchParams.get('orderNumber')?.trim().toUpperCase();
   const phone = req.nextUrl.searchParams.get('phone')?.trim();
 

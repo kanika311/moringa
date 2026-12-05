@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { connectDB } from '@/lib/db';
 import { Category } from '@/models/Category';
 import { Product } from '@/models/Product';
+import { escapeRegex } from '@/lib/utils';
 import type { ProductDTO } from '@/types';
 
 export const dynamic = 'force-dynamic';
@@ -31,7 +32,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   }
 
   if (searchParams.q?.trim()) {
-    const q = searchParams.q.trim();
+    const q = escapeRegex(searchParams.q.trim().slice(0, 100));
     query.$or = [
       { name: { $regex: q, $options: 'i' } },
       { shortDescription: { $regex: q, $options: 'i' } },

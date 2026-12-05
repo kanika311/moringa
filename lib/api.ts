@@ -86,7 +86,11 @@ export function apiHandler<TBody = unknown>(
         const key = `${req.nextUrl.pathname}:${ip}`;
         const rl = checkRateLimit(key, options.rateLimit.limit, options.rateLimit.windowMs);
         if (!rl.allowed) {
-          return apiError('Too many requests. Please try again shortly.', 429);
+          const res = apiError('Too many requests. Please try again shortly.', 429);
+          res.headers.set('Retry-After', String(rl.retryAfterSeconds));
+          res.headers.set('X-RateLimit-Remaining', '0');
+          res.headers.set('X-RateLimit-Reset', String(Math.ceil(rl.resetAt / 1000)));
+          return res;
         }
       }
 

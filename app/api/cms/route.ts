@@ -38,5 +38,7 @@ export const GET = apiHandler({ auth: 'none' }, async ({ req }) => {
     Blog.find({ isPublished: true }).sort({ publishedAt: -1 }).limit(3).lean(),
   ]);
 
-  return apiSuccess({ settings, banners, testimonials, faqs, blogs });
+  const response = apiSuccess({ settings, banners, testimonials, faqs, blogs });
+  response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+  return response;
 });
