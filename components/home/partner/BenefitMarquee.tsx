@@ -150,7 +150,7 @@ function MarqueeRow({
 
   return (
     <div
-      className="relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]"
+      className="relative w-full min-w-0 overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={() => setPaused(true)}
@@ -158,12 +158,12 @@ function MarqueeRow({
     >
       <motion.div
         style={{ transform }}
-        className="flex w-max items-stretch gap-4 will-change-transform"
+        className="flex w-max items-stretch gap-3 will-change-transform sm:gap-4"
       >
         {loopItems.map((item, idx) => (
           <div
             key={`${item.title}-${idx}`}
-            className="flex w-[250px] shrink-0 items-start gap-3.5 rounded-2xl border border-[#E8F3E0] bg-white p-4 shadow-sm transition-shadow duration-200 hover:border-[#2F7D4F]/35 hover:shadow-md sm:w-[280px]"
+            className="flex w-[215px] shrink-0 items-start gap-3 rounded-2xl border border-[#E8F3E0] bg-white p-3.5 shadow-sm transition-shadow duration-200 hover:border-[#2F7D4F]/35 hover:shadow-md sm:w-[280px] sm:gap-3.5 sm:p-4"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F3E0] text-[#2F7D4F]">
               <item.icon className="h-5 w-5" />
@@ -183,12 +183,14 @@ function MarqueeRow({
 
 export function BenefitMarquee() {
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 space-y-3 sm:space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2F7D4F]">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2F7D4F] sm:text-xs sm:tracking-[0.18em]">
           Partner Platform Capabilities
         </p>
-        <span className="text-xs font-medium text-[#0057D9]">Hover any card to pause</span>
+        <span className="text-[11px] font-medium text-[#0057D9] sm:text-xs">
+          Hover any card to pause
+        </span>
       </div>
 
       {/* Primary marquee row moving left */}

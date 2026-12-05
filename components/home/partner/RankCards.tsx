@@ -121,7 +121,7 @@ function RankTierCard({ tier, index }: { tier: RankTier; index: number }) {
                   transformStyle: 'preserve-3d',
                 }
           }
-          className={`relative overflow-hidden rounded-2xl border bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-xl ${tier.ringColor}`}
+          className={`relative overflow-hidden rounded-2xl border bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-xl sm:p-6 ${tier.ringColor}`}
         >
           {/* Shine sweep effect on hover (transform + opacity only) */}
           {!prefersReduced && (

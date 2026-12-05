@@ -66,20 +66,20 @@ export function Navbar() {
         </div>
       )}
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-3.5">
+        <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
           <Image
             src={settings.logoUrl || '/images/logo.jpg'}
             alt={settings.siteName}
             width={40}
             height={40}
-            className="h-10 w-10 rounded-full border-2 border-[#0057D9]/25 bg-white object-cover shadow-sm"
+            className="h-9 w-9 shrink-0 rounded-full border-2 border-[#0057D9]/25 bg-white object-cover shadow-sm sm:h-10 sm:w-10"
           />
-          <div>
-            <span className="block font-serif text-lg font-bold leading-none text-[#083A87]">
+          <div className="min-w-0">
+            <span className="block truncate font-serif text-base font-bold leading-none text-[#083A87] sm:text-lg">
               {settings.siteName}
             </span>
-            <span className="text-[11px] font-bold tracking-wider text-[#0057D9]">
+            <span className="block truncate text-[10px] font-bold tracking-wider text-[#0057D9] sm:text-[11px]">
               ANUJ ORGANIC • FSSAI
             </span>
           </div>

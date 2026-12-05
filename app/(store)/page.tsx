@@ -69,7 +69,7 @@ export default async function HomePage() {
   const { hydratedProducts, reviews, blogs, faqs } = await getHomeData();
 
   return (
-    <div className="bg-[#FBF7EC] text-[#1B2A1F]">
+    <div className="overflow-x-clip bg-[#FBF7EC] text-[#1B2A1F]">
       {/* 2. Interactive Kumo-inspired Hero Product Selector */}
       <KumoHeroSelector hydratedProducts={hydratedProducts} />
 

@@ -71,7 +71,7 @@ export function BenefitsSection() {
                     setOpenId(isOpen ? '' : b.id);
                   }
                 }}
-                className={`cursor-pointer rounded-3xl border p-6 transition-all duration-300 ${
+                className={`cursor-pointer rounded-2xl border p-4 transition-all duration-300 sm:rounded-3xl sm:p-6 ${
                   isOpen
                     ? useBlue
                       ? 'border-[#0057D9] bg-white shadow-lg ring-1 ring-[#0057D9]/15'
@@ -79,10 +79,10 @@ export function BenefitsSection() {
                     : 'border-[#BFDBFE]/70 bg-white/85 hover:border-[#0057D9] hover:bg-white'
                 }`}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-4">
+                <div className="flex items-start justify-between gap-3 sm:gap-4">
+                  <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                     <div
-                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-colors ${
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl transition-colors sm:h-12 sm:w-12 ${
                         isOpen
                           ? useBlue
                             ? 'bg-[#0057D9] text-white'
@@ -92,13 +92,13 @@ export function BenefitsSection() {
                             : 'bg-[#DDE8D0] text-[#2F5D3A]'
                       }`}
                     >
-                      <b.icon className="h-6 w-6" />
+                      <b.icon className="h-5 w-5 sm:h-6 sm:w-6" />
                     </div>
-                    <div>
-                      <h3 className="font-serif text-xl font-semibold text-[#0F172A]">
+                    <div className="min-w-0">
+                      <h3 className="font-serif text-lg font-semibold text-[#0F172A] sm:text-xl">
                         {b.title}
                       </h3>
-                      <p className="text-sm text-[#475569]">{b.subtitle}</p>
+                      <p className="text-xs text-[#475569] sm:text-sm">{b.subtitle}</p>
                     </div>
                   </div>
                   <ChevronDown

@@ -126,8 +126,8 @@ export function PartnerCalculatorSection() {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-      <div className="relative overflow-hidden rounded-3xl border border-[#E8F3E0] bg-[#FAF7F0] p-6 shadow-sm sm:p-10 lg:p-12">
+    <section className="mx-auto max-w-7xl px-3 py-10 sm:px-6 sm:py-16">
+      <div className="relative overflow-hidden rounded-2xl border border-[#E8F3E0] bg-[#FAF7F0] p-4 shadow-sm sm:rounded-3xl sm:p-10 lg:p-12">
         {/* Subtle slow-floating blurred botanical background shapes (transform-only) */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <motion.div
@@ -167,24 +167,24 @@ export function PartnerCalculatorSection() {
           viewport={{ once: true, amount: 0.15 }}
           className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center"
         >
-          <div className="space-y-5 lg:col-span-6">
+          <div className="min-w-0 space-y-5 lg:col-span-6">
             <motion.div variants={itemVariants}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0057D9]">
-                <Calculator className="h-3.5 w-3.5 text-[#0057D9]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0057D9] sm:px-4 sm:text-xs">
+                <Calculator className="h-3.5 w-3.5 shrink-0 text-[#0057D9]" />
                 Wellness Partner Network
               </span>
             </motion.div>
 
             <motion.h2
               variants={itemVariants}
-              className="font-serif text-3xl font-semibold leading-tight text-[#1F2937] sm:text-4xl"
+              className="font-serif text-2xl font-semibold leading-tight text-[#1F2937] sm:text-4xl"
             >
               Share Organic Moringa, Build Steady Partner Rewards
             </motion.h2>
 
             <motion.p
               variants={itemVariants}
-              className="text-base leading-relaxed text-[#374151]"
+              className="text-sm leading-relaxed text-[#374151] sm:text-base"
             >
               Every customer receives a unique referral code &amp; QR link. When your referred
               community orders, commissions flow transparently into your wallet—usable at checkout
@@ -195,12 +195,12 @@ export function PartnerCalculatorSection() {
               {CHECKLIST_ITEMS.map((text, idx) => (
                 <li key={text} className="flex items-start gap-2.5">
                   <AnimatedChecklistTick index={idx} />
-                  <span>{text}</span>
+                  <span className="min-w-0">{text}</span>
                 </li>
               ))}
             </motion.ul>
 
-            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-4 pt-2">
+            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3 pt-2 sm:gap-4">
               <JoinPartnerButton />
               <Link
                 href="/account/mlm"
@@ -211,13 +211,13 @@ export function PartnerCalculatorSection() {
             </motion.div>
           </div>
 
-          <motion.div variants={itemVariants} className="lg:col-span-6">
+          <motion.div variants={itemVariants} className="min-w-0 lg:col-span-6">
             <RewardEstimator />
           </motion.div>
         </motion.div>
 
         {/* Bottom Interactive Moving Cards & Rank Tiers */}
-        <div className="relative z-10 mt-12 space-y-10 border-t border-[#E8F3E0] pt-10">
+        <div className="relative z-10 mt-10 min-w-0 space-y-8 border-t border-[#E8F3E0] pt-8 sm:mt-12 sm:space-y-10 sm:pt-10">
           <BenefitMarquee />
           <RankCards />
         </div>

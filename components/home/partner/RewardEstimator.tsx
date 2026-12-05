@@ -3,7 +3,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, animate, motion, useReducedMotion } from 'framer-motion';
 import { Calculator, ChevronDown, Info } from 'lucide-react';
-import { formatCurrency } from '@/lib/utils';
+
+function formatWholeRupees(amount: number): string {
+  return `₹${Math.round(amount).toLocaleString('en-IN')}`;
+}
 
 function AnimatedCurrency({ value }: { value: number }) {
   const prefersReduced = useReducedMotion();
@@ -30,7 +33,7 @@ function AnimatedCurrency({ value }: { value: number }) {
     return () => controls.stop();
   }, [value, prefersReduced]);
 
-  return <>{formatCurrency(displayValue)}</>;
+  return <>{formatWholeRupees(displayValue)}</>;
 }
 
 interface SmoothSliderProps {
@@ -62,19 +65,20 @@ function SmoothSlider({
 
   const ratio = Math.min(1, Math.max(0, (value - min) / (max - min)));
   const pct = ratio * 100;
+  const clampedTooltipLeft = `clamp(28px, ${pct}%, calc(100% - 28px))`;
   const showTooltip = active || hovered;
 
   return (
     <div>
-      <div className="flex items-center justify-between text-sm font-semibold text-[#1F2937]">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-semibold text-[#1F2937] sm:text-sm">
         <label htmlFor={id}>{label}</label>
-        <span className="rounded-full bg-[#E8F3E0] px-2.5 py-0.5 text-xs font-bold text-[#2F7D4F]">
+        <span className="shrink-0 rounded-full bg-[#E8F3E0] px-2.5 py-0.5 text-[11px] font-bold text-[#2F7D4F] sm:text-xs">
           {displayText}
         </span>
       </div>
 
       <div
-        className="relative mt-5 flex h-7 items-center"
+        className="relative mt-6 flex h-7 items-center"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
@@ -94,7 +98,7 @@ function SmoothSlider({
         {/* Tooltip bubble above thumb */}
         <div
           className="pointer-events-none absolute top-0 -translate-x-1/2 -translate-y-7"
-          style={{ left: `${pct}%` }}
+          style={{ left: clampedTooltipLeft }}
         >
           <motion.div
             initial={false}
@@ -183,22 +187,22 @@ export function RewardEstimator() {
   };
 
   return (
-    <div className="rounded-3xl border border-[#E8F3E0] bg-white p-6 shadow-xl shadow-[#2F7D4F]/5 sm:p-8">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E8F3E0] text-[#2F7D4F]">
+    <div className="w-full min-w-0 rounded-2xl border border-[#E8F3E0] bg-white p-4 shadow-xl shadow-[#2F7D4F]/5 sm:rounded-3xl sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#E8F3E0] text-[#2F7D4F] sm:h-9 sm:w-9">
             <Calculator className="h-4 w-4" />
           </span>
-          <h3 className="font-serif text-xl font-semibold text-[#1F2937]">
+          <h3 className="font-serif text-base font-semibold leading-snug text-[#1F2937] sm:text-xl">
             Illustrative Reward Estimator
           </h3>
         </div>
-        <span className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#0057D9]">
+        <span className="shrink-0 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#0057D9]">
           Interactive
         </span>
       </div>
 
-      <div className="mt-6 space-y-6">
+      <div className="mt-5 space-y-6 sm:mt-6">
         <SmoothSlider
           id="partner-count-slider"
           label="Direct Referred Partners"
@@ -217,18 +221,18 @@ export function RewardEstimator() {
           min={300}
           max={3000}
           step={100}
-          displayText={formatCurrency(avgPurchase)}
+          displayText={formatWholeRupees(avgPurchase)}
           ariaLabel="Average monthly purchase amount"
           onChange={handlePurchaseChange}
         />
       </div>
 
       {/* Bar-like Level Tiles */}
-      <div className="mt-6 grid grid-cols-3 gap-3">
+      <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
         {levels.map((lv) => (
           <div
             key={lv.label}
-            className="relative flex h-28 flex-col justify-between overflow-hidden rounded-2xl border border-[#E8F3E0] bg-[#FAF7F0] p-3 text-center"
+            className="relative flex h-24 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#E8F3E0] bg-[#FAF7F0] p-2 text-center sm:h-28 sm:p-3"
           >
             {/* Animated proportional fill bar using scaleY transform */}
             <motion.div
@@ -240,22 +244,22 @@ export function RewardEstimator() {
               }
             />
             <div className="relative z-10">
-              <p className="text-[11px] font-bold uppercase tracking-wide text-[#2F7D4F]">
+              <p className="text-[10px] font-bold uppercase tracking-wide text-[#2F7D4F] sm:text-[11px]">
                 {lv.label}
               </p>
             </div>
             <div className="relative z-10">
-              <p className="font-serif text-base font-bold text-[#1F2937] sm:text-lg">
+              <p className="font-serif text-sm font-bold text-[#1F2937] sm:text-lg">
                 <AnimatedCurrency value={lv.amount} />
               </p>
-              <p className="text-[10px] font-medium text-[#4B5563]">Monthly Est.</p>
+              <p className="text-[9px] font-medium text-[#4B5563] sm:text-[10px]">Monthly Est.</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Total Estimated Amount with gentle update pulse/glow */}
-      <div className="relative mt-6 overflow-hidden rounded-2xl border border-[#2F7D4F]/20 bg-[#E8F3E0]/55 px-5 py-4">
+      <div className="relative mt-5 overflow-hidden rounded-2xl border border-[#2F7D4F]/20 bg-[#E8F3E0]/55 px-4 py-3.5 sm:mt-6 sm:px-5 sm:py-4">
         {!prefersReduced && (
           <motion.div
             key={pulseKey}
@@ -266,13 +270,15 @@ export function RewardEstimator() {
           />
         )}
         <div className="relative z-10 flex flex-wrap items-baseline justify-between gap-2">
-          <span className="text-sm font-semibold text-[#1F2937]">Estimated Monthly Potential</span>
+          <span className="text-xs font-semibold text-[#1F2937] sm:text-sm">
+            Estimated Monthly Potential
+          </span>
           <motion.span
             key={`val-${pulseKey}`}
             initial={prefersReduced ? false : { scale: 0.97 }}
             animate={{ scale: 1 }}
             transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-            className="font-serif text-3xl font-bold text-[#2F7D4F]"
+            className="font-serif text-2xl font-bold text-[#2F7D4F] sm:text-3xl"
           >
             <AnimatedCurrency value={totalEstimated} />
           </motion.span>

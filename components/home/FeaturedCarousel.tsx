@@ -5,12 +5,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-react';
 import type { HomeProductItem } from '@/data/home-products';
+import { useAuth } from '@/hooks/useAuth';
 import { useCart } from '@/hooks/useCart';
 import { formatCurrency } from '@/lib/utils';
 import { MotionReveal } from './MotionReveal';
 
 export function FeaturedCarousel({ products }: { products: HomeProductItem[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const { user } = useAuth();
   const { addToCart } = useCart();
 
   const scrollBy = (offset: number) => {
@@ -18,6 +20,10 @@ export function FeaturedCarousel({ products }: { products: HomeProductItem[] }) 
   };
 
   const handleAdd = async (item: HomeProductItem) => {
+    if (!user) {
+      await addToCart('', '', 1);
+      return;
+    }
     if (item.dbProductId && item.dbVariantId) {
       await addToCart(item.dbProductId, item.dbVariantId, 1);
     } else {
@@ -69,7 +75,7 @@ export function FeaturedCarousel({ products }: { products: HomeProductItem[] }) 
             return (
               <div
                 key={p.id}
-                className="group flex w-[275px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-[#BFDBFE]/80 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0057D9] hover:shadow-lg sm:w-[295px]"
+                className="group flex w-[235px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-[#BFDBFE]/80 bg-white p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0057D9] hover:shadow-lg sm:w-[295px] sm:p-4"
               >
                 <Link
                   href={`/product/${p.slug}`}

@@ -66,9 +66,9 @@ export function FarmToHomeStory() {
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="mt-8 grid gap-8 sm:mt-10 sm:gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left Scroll-Driven Steps */}
-          <div className="space-y-6 lg:col-span-6">
+          <div className="min-w-0 space-y-4 sm:space-y-6 lg:col-span-6">
             {FARM_STEPS.map((item, idx) => {
               const isSelected = idx === activeIndex;
               const useBlue = 'isBlue' in item && item.isBlue;
@@ -120,7 +120,7 @@ export function FarmToHomeStory() {
           </div>
 
           {/* Right Sticky Changing Visual */}
-          <div className="lg:sticky lg:top-28 lg:col-span-6">
+          <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-6">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.step}
@@ -128,7 +128,7 @@ export function FarmToHomeStory() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: -8 }}
                 transition={{ duration: 0.35 }}
-                className={`relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-3xl border border-[#BFDBFE] bg-gradient-to-br ${active.bg} p-8 shadow-xl sm:p-10`}
+                className={`relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-3xl border border-[#BFDBFE] bg-gradient-to-br ${active.bg} p-5 shadow-xl sm:min-h-[380px] sm:p-10`}
               >
                 <div className="flex items-center justify-between">
                   <span

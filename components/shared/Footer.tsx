@@ -12,8 +12,8 @@ export function Footer() {
     <footer className="border-t border-[#BFDBFE] bg-gradient-to-b from-[#FFFFFF] via-[#F9FBFE] to-[#F1F6FC] text-[#0F172A]">
       {/* Light Trust Badges Strip */}
       <div className="border-b border-[#BFDBFE]/80 bg-[#EDF4FC]">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 sm:grid-cols-5 sm:px-6">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-3 px-4 py-5 sm:grid-cols-3 sm:gap-4 sm:py-6 lg:grid-cols-5 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#BFDBFE] bg-white shadow-sm">
               <Leaf className="h-5 w-5 text-[#2F5D3A]" />
             </span>

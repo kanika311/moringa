@@ -20,7 +20,7 @@ export function NewsletterSection() {
   return (
     <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
       <MotionReveal>
-        <div className="rounded-3xl border border-[#BFDBFE] bg-gradient-to-br from-[#EFF6FF] via-white to-[#F1F8E9] px-6 py-14 text-center text-[#0F172A] shadow-lg sm:px-12">
+        <div className="rounded-3xl border border-[#BFDBFE] bg-gradient-to-br from-[#EFF6FF] via-white to-[#F1F8E9] px-4 py-10 text-center text-[#0F172A] shadow-lg sm:px-12 sm:py-14">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#BFDBFE] bg-white text-[#0057D9] shadow-sm">
             <Leaf className="h-6 w-6 text-[#2F5D3A]" />
           </div>

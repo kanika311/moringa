@@ -67,7 +67,7 @@ export function ReviewsSlider({ reviews }: { reviews: ReviewSlideItem[] }) {
             </h2>
           </div>
 
-          <div className="relative mt-10 rounded-3xl border border-[#BFDBFE] bg-white p-8 shadow-sm sm:p-12">
+          <div className="relative mt-8 rounded-3xl border border-[#BFDBFE] bg-white p-5 shadow-sm sm:mt-10 sm:p-12">
             <Quote className="mx-auto h-8 w-8 text-[#0057D9]" />
 
             <AnimatePresence mode="wait">
